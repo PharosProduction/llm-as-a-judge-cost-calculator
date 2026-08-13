@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology — LLM-as-a-Judge Cost Calculator</title>
+  <meta name="description" content="Formulas, meter definitions, assumptions, limitations, worked examples, and dated sources for the calculator.">
+  <link rel="canonical" href="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/methodology.html">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"LLM-as-a-Judge Cost Calculator Methodology","dateModified":"2026-08-13","mainEntityOfPage":"https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/methodology.html","about":["LLM evaluation cost","observability pricing","trace sampling"]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a><header class="site-header"><a class="brand" href="./"><span class="brand-mark">∑</span> Judge Cost</a><nav aria-label="Primary"><a href="./">Calculator</a><a aria-current="page" href="methodology.html">Methodology</a><a href="data/sources.json">Sources</a></nav></header>
+  <main id="content" class="article">
+    <header><p class="eyebrow">Transparent by construction</p><h1>Methodology</h1><p class="lede">The model separates application traffic, ingested telemetry, evaluated traces, model tokens, and each vendor’s billable meter. Known costs stay visible when an unknown conversion prevents a defensible total.</p></header>
+    <section><h2>Core formulas</h2><div class="formula"><code>ingested traces = application traces × sampling %</code><code>evaluated traces = ingested traces × evaluation %</code><code>judge cost = evaluated × ((input tokens × input $/MTok) + (output tokens × output $/MTok)) ÷ 1,000,000</code><code>GB = ingested traces × bytes per ingested trace ÷ 1,000,000,000</code><code>GB-months = GB × retention months</code></div><p>Evaluation is applied after sampling. Dollar totals retain full precision during calculation and are formatted to cents in the interface.</p></section>
+    <section><h2>Vendor conversion table</h2><div class="table-wrap"><table><thead><tr><th>Vendor</th><th>Meter</th><th>Conversion</th><th>Unknown case</th></tr></thead><tbody>
+      <tr><th>LangSmith</th><td>Base traces</td><td>One sampled application trace is assumed to be one base trace.</td><td>None in listed tiers.</td></tr>
+      <tr><th>Langfuse</th><td>Units</td><td>Ingested traces + observations on ingested traces + scores on evaluated traces. Paid graduated tiers are prorated within partial 100K blocks.</td><td>Hobby above 50K units.</td></tr>
+      <tr><th>Braintrust</th><td>Scores + GB</td><td>Scores are evaluated traces × scores per trace; processed GB uses bytes per ingested trace. Pro retention after 30 days costs $0.50 per GB per added month, up to six months total.</td><td>Starter retention beyond 30 days; Pro retention beyond 180 days.</td></tr>
+      <tr><th>Arize AX</th><td>Spans + GB</td><td>Observations are treated as spans; data volume uses bytes per ingested trace.</td><td>Either allowance exceeded.</td></tr>
+      <tr><th>Confident AI</th><td>GB-month</td><td>Processed GB × retention months. The named 10 KB/trace choice is a vendor estimate, not a universal conversion.</td><td>Free drops excess, producing a lower bound.</td></tr>
+    </tbody></table></div></section>
+    <section><h2>Worked judge-cost examples</h2><p>At 1,500 input tokens and 150 output tokens per evaluation, with model rates of $2 and $10 per million tokens, one evaluation costs $0.0045. Therefore 10K evaluations cost $45, 100K cost $450, and 1M cost $4,500. These figures exclude the separately calculated platform cost.</p><p>The longer <a href="https://pharosproduction.com/insights/engineering/llm-observability-cost/">Pharos Production engineering analysis of LLM observability cost</a> explains why meter selection can matter more than the plan’s headline price.</p></section>
+    <section><h2>Result states</h2><dl class="definitions"><dt>Exact</dt><dd>Every selected component has a public conversion and the workload is within published limits.</dd><dt>Lower bound</dt><dd>The known charge is calculable, but a vendor drops excess data rather than retaining the full requested workload.</dd><dt>Not computable</dt><dd>A necessary overage or retention conversion is unpublished. Known subtotals remain visible; total and cost per 1K are withheld.</dd></dl></section>
+    <section><h2>Retention, credits, and limitations</h2><p>Retention months affect only a public variable-retention meter: Confident AI GB-months and Braintrust Pro extended retention. It does not silently multiply other vendors’ processed-data charges. Braintrust plan model credits are not deducted from the independent judge-model estimate.</p><ul><li>Prices are public list prices in USD before tax, verified 2026-08-13.</li><li>Negotiated pricing, taxes, discounts, currency conversion, infrastructure, annotation labor, and non-judge model calls are excluded.</li><li>Payload-size input is a workload assumption. One decimal GB is 1 billion bytes.</li><li>A published allowance without a public overage conversion is not extrapolated.</li><li>The source freshness check detects URL reachability, not semantic price changes. Human review is required before registry changes.</li></ul></section>
+    <section><h2>Sources and versioning</h2><p>Every normalized field maps to the dated <a href="data/sources.json">source registry</a>. The <a href="data/vendors.json">vendor data</a>, <a href="data/models.json">model data</a>, schema, and changelog make assumptions auditable. Recheck primary sources before a purchasing decision.</p></section>
+  </main><footer><p><a href="./">← Return to calculator</a></p><p>Methodology version 1.0.0 · 2026-08-13</p></footer>
+</body>
+</html>

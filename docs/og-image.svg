@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">LLM-as-a-Judge Cost Calculator</title><desc id="desc">Editorial graphic with a cost formula and three trace-volume reference cases.</desc>
+  <rect width="1200" height="630" fill="#f3f0e8"/><circle cx="1080" cy="-20" r="330" fill="none" stroke="#d7d4ca" stroke-width="2"/><circle cx="1080" cy="-20" r="240" fill="none" stroke="#d7d4ca" stroke-width="2"/>
+  <rect x="70" y="68" width="54" height="54" rx="27" fill="#183e2a"/><text x="97" y="107" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#d8ff55">∑</text>
+  <text x="70" y="205" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#62675e">OPEN ENGINEERING UTILITY</text>
+  <text x="70" y="295" font-family="Georgia,serif" font-size="72" fill="#121410">LLM-as-a-Judge</text><text x="70" y="370" font-family="Georgia,serif" font-size="72" font-style="italic" fill="#183e2a">Cost Calculator</text>
+  <rect x="70" y="435" width="1060" height="1" fill="#b7b4aa"/><text x="70" y="500" font-family="Arial,sans-serif" font-size="24" fill="#121410">10K</text><text x="150" y="500" font-family="Georgia,serif" font-size="42" fill="#183e2a">$45</text><text x="360" y="500" font-family="Arial,sans-serif" font-size="24" fill="#121410">100K</text><text x="455" y="500" font-family="Georgia,serif" font-size="42" fill="#183e2a">$450</text><text x="720" y="500" font-family="Arial,sans-serif" font-size="24" fill="#121410">1M</text><text x="780" y="500" font-family="Georgia,serif" font-size="42" fill="#183e2a">$4,500</text>
+  <text x="70" y="570" font-family="Arial,sans-serif" font-size="20" fill="#62675e">Model tokens + platform meters + retention · source-dated</text>
+</svg>

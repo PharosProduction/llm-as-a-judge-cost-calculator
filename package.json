@@ -1,0 +1,11 @@
+{
+  "name": "llm-as-a-judge-cost-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check:sources": "node scripts/check-sources.js"
+  },
+  "engines": { "node": ">=20" }
+}

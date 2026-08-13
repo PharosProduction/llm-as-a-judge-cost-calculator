@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM-as-a-Judge Cost Calculator</title>
+  <meta name="description" content="Estimate monthly judge-model and LLM observability platform costs for 10K, 100K, 1M, or custom trace workloads.">
+  <link rel="canonical" href="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LLM-as-a-Judge Cost Calculator">
+  <meta property="og:description" content="A transparent, source-dated calculator for model tokens, platform meters, overages, and retention.">
+  <meta property="og:url" content="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/">
+  <meta property="og:image" content="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LLM-as-a-Judge Cost Calculator with $45, $450, and $4,500 reference cases">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/og-image.png">
+  <meta name="twitter:image:alt" content="LLM-as-a-Judge Cost Calculator with $45, $450, and $4,500 reference cases">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LLM-as-a-Judge Cost Calculator",
+    "url": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any modern web browser",
+    "description": "Estimate judge-model, LLM observability platform, overage, and retention cost from dated public pricing.",
+    "dateModified": "2026-08-13",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="LLM Judge Cost home"><span class="brand-mark">∑</span> Judge Cost</a>
+    <nav aria-label="Primary"><a aria-current="page" href="./">Calculator</a><a href="methodology.html">Methodology</a><a href="data/sources.json">Sources</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Open engineering utility · prices verified 2026-08-13</p>
+      <h1>LLM-as-a-Judge<br><span>Cost Calculator</span></h1>
+      <p class="lede">Vendor sticker prices are not comparable until sampling, evaluation, event shape, token volume, data size, and retention use the same workload constants. This calculator makes those constants explicit.</p>
+      <div class="hero-notes" aria-label="Calculator qualities"><span>Runs locally</span><span>No tracking</span><span>Source-dated</span></div>
+    </section>
+
+    <section id="calculator" class="calculator-shell" aria-labelledby="calculator-title">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><p class="step">01 / Workload</p><h2 id="calculator-title">Define the workload</h2></div><div class="presets" aria-label="Trace presets"><button type="button" data-preset="10000">10K</button><button type="button" data-preset="100000">100K</button><button type="button" data-preset="1000000">1M</button></div></div>
+        <form id="cost-form">
+          <fieldset><legend>Traffic and evaluation</legend><div class="field-grid">
+            <label>Application traces / month<input name="appTraces" type="number" min="0" step="1" value="10000" required></label>
+            <label>Trace sampling (%)<input name="samplingPercent" type="number" min="0" max="100" step="0.1" value="100" required></label>
+            <label>Evaluated ingested traces (%)<input name="evaluationPercent" type="number" min="0" max="100" step="0.1" value="100" required></label>
+            <label>Observations / ingested trace<input name="observationsPerTrace" type="number" min="0" step="0.1" value="2" required></label>
+            <label>Scores / evaluated trace<input name="scoresPerEvaluatedTrace" type="number" min="0" step="0.1" value="1" required></label>
+          </div></fieldset>
+          <fieldset><legend>Data and retention</legend><div class="field-grid">
+            <label>Bytes / ingested trace<input name="bytesPerIngestedTrace" type="number" min="0" step="1" value="10000" required><small>10 KB is a user assumption.</small></label>
+            <label>Retention (months)<input name="retentionMonths" type="number" min="0.1" step="0.1" value="1" required></label>
+          </div><button type="button" class="text-button" id="confident-preset">Use named Confident AI 10 KB/trace estimate</button></fieldset>
+          <fieldset><legend>Judge model</legend><div class="field-grid">
+            <label>Input tokens / evaluation<input name="judgeInputTokens" type="number" min="0" step="1" value="1500" required></label>
+            <label>Output tokens / evaluation<input name="judgeOutputTokens" type="number" min="0" step="1" value="150" required></label>
+            <label>Input price ($ / MTok)<input name="modelInputPrice" type="number" min="0" step="0.01" value="2" required></label>
+            <label>Output price ($ / MTok)<input name="modelOutputPrice" type="number" min="0" step="0.01" value="10" required></label>
+          </div><p class="hint">Defaults: Claude Sonnet 5 standard pricing. No future price cliff is modeled.</p></fieldset>
+          <fieldset><legend>Platform plan</legend><div class="field-grid">
+            <label>Vendor and plan<select name="vendorPlan">
+              <optgroup label="LangSmith"><option value="langsmith-dev">Developer · $0</option><option value="langsmith-plus">Plus · $39/seat</option></optgroup>
+              <optgroup label="Langfuse"><option value="langfuse-hobby">Hobby · $0</option><option value="langfuse-core">Core · $29</option><option value="langfuse-pro">Pro · $199</option></optgroup>
+              <optgroup label="Braintrust"><option value="braintrust-starter">Starter · $0</option><option value="braintrust-pro">Pro · $249</option></optgroup>
+              <optgroup label="Arize AX"><option value="arize-free">Free · $0</option><option value="arize-pro">Pro · $50</option></optgroup>
+              <optgroup label="Confident AI"><option value="confident-free">Free · $0</option><option value="confident-starter">Starter · $200</option><option value="confident-team">Team · $2,000</option></optgroup>
+            </select></label>
+            <label>Seats<input name="seats" type="number" min="1" step="1" value="1" required><small>Developer supports one seat; Plus bills per seat.</small></label>
+          </div></fieldset>
+        </form>
+      </div>
+
+      <aside class="panel result-panel" aria-labelledby="results-title">
+        <div class="panel-heading"><div><p class="step">02 / Estimate</p><h2 id="results-title">Monthly result</h2></div><span id="state-badge" class="state-badge">Exact</span></div>
+        <div id="results" aria-live="polite" aria-atomic="true"></div>
+        <div class="actions"><button type="button" id="copy-link">Copy share link</button><button type="button" id="export-json">JSON</button><button type="button" id="export-csv">CSV</button></div>
+        <p id="action-status" class="sr-only" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <section class="explanation" aria-labelledby="meter-title">
+      <p class="eyebrow">Compare the meter, not the logo</p><h2 id="meter-title">Three billing families</h2>
+      <div class="meter-grid">
+        <article><span>01</span><h3>Event count</h3><p>LangSmith meters base traces. Langfuse meters traces, observations, and scores. A “trace” does not mean the same billable unit.</p></article>
+        <article><span>02</span><h3>Data volume</h3><p>Braintrust and Arize combine event counts with processed or ingested GB. Payload size can alter cost independently of trace count.</p></article>
+        <article><span>03</span><h3>Volume × time</h3><p>Confident AI meters GB-months. Braintrust Pro also publishes extended-retention pricing, so retention changes cost only on those supported paths.</p></article>
+      </div>
+    </section>
+
+    <section class="reference" aria-labelledby="reference-title"><div><p class="eyebrow">Default token workload</p><h2 id="reference-title">The model bill scales cleanly.<br>The platform bill may not.</h2></div><div class="reference-cases"><div><strong>$45</strong><span>10K evaluated traces</span></div><div><strong>$450</strong><span>100K evaluated traces</span></div><div><strong>$4,500</strong><span>1M evaluated traces</span></div></div><p>Each reference uses 1,500 input + 150 output tokens at $2/$10 per million. Platform meters are calculated separately.</p></section>
+
+    <section class="faq" aria-labelledby="faq-title"><p class="eyebrow">Definitions and limits</p><h2 id="faq-title">Questions this estimate answers</h2><details open><summary>What does “not computable” mean?</summary><p>A required public conversion is absent—for example, an Arize overage rate or Langfuse Hobby rate. The calculator shows the known components but does not invent a total.</p></details><details><summary>What does “lower bound” mean?</summary><p>The known cost is real, but it does not price full desired coverage. Confident AI Free drops usage beyond its included GB-month, so a zero platform fee is not equivalent to retaining all spans.</p></details><details><summary>Are credits deducted from judge cost?</summary><p>No. Braintrust model credits are plan context and are not subtracted from the independently calculated judge-token estimate.</p></details><a class="method-link" href="methodology.html">Read formulas, worked examples, and limitations <span>→</span></a></section>
+  </main>
+  <footer><p>Pricing verified 2026-08-13 · USD before tax · <a href="data/sources.json">Primary-source registry</a></p><p>Open source under MIT · Data under CC BY 4.0</p></footer>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

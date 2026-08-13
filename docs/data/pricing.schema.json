@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/data/pricing.schema.json",
+  "title": "Dated pricing registry",
+  "type": "object",
+  "required": ["verifiedAt", "currency"],
+  "properties": {
+    "verifiedAt": { "type": "string", "format": "date" },
+    "currency": { "const": "USD" },
+    "vendors": { "type": "array", "items": { "type": "object", "required": ["vendor", "meter", "plans"] } },
+    "models": { "type": "array", "items": { "type": "object", "required": ["id", "name", "inputUsdPerMillionTokens", "outputUsdPerMillionTokens"] } }
+  },
+  "additionalProperties": true
+}

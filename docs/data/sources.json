@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-08-13",
+  "sources": [
+    { "id": "anthropic-pricing", "vendor": "Anthropic", "url": "https://platform.claude.com/docs/en/about-claude/pricing", "retrievedAt": "2026-08-13", "lastVerifiedAt": "2026-08-13", "fields": ["model input price", "model output price"] },
+    { "id": "langsmith-pricing", "vendor": "LangSmith", "url": "https://www.langchain.com/pricing", "retrievedAt": "2026-08-13", "lastVerifiedAt": "2026-08-13", "fields": ["plan fees", "base trace allowances", "trace overage"] },
+    { "id": "langfuse-pricing", "vendor": "Langfuse", "url": "https://langfuse.com/pricing", "retrievedAt": "2026-08-13", "lastVerifiedAt": "2026-08-13", "fields": ["plan fees", "units", "graduated rates"] },
+    { "id": "braintrust-pricing", "vendor": "Braintrust", "url": "https://www.braintrust.dev/pricing", "retrievedAt": "2026-08-13", "lastVerifiedAt": "2026-08-13", "fields": ["plan fees", "score allowance", "data allowance", "overages"] },
+    { "id": "arize-pricing", "vendor": "Arize AX", "url": "https://arize.com/pricing/", "retrievedAt": "2026-08-13", "lastVerifiedAt": "2026-08-13", "fields": ["plan fees", "span allowance", "data allowance", "overage uncertainty"] },
+    { "id": "confident-pricing", "vendor": "Confident AI", "url": "https://www.confident-ai.com/pricing", "retrievedAt": "2026-08-13", "lastVerifiedAt": "2026-08-13", "fields": ["plan fees", "GB-month allowance", "overage", "10KB estimate"] }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "./pricing.schema.json",
+  "verifiedAt": "2026-08-13",
+  "currency": "USD",
+  "vendors": [
+    {
+      "vendor": "LangSmith",
+      "meter": "base traces",
+      "plans": [
+        { "id": "langsmith-dev", "name": "Developer", "monthlyUsd": 0, "included": { "baseTraces": 5000 }, "overage": { "usdPerBaseTrace": 0.005 } },
+        { "id": "langsmith-plus", "name": "Plus", "monthlyUsdPerSeat": 39, "included": { "baseTraces": 10000 }, "overage": { "usdPerBaseTrace": 0.005 } }
+      ]
+    },
+    {
+      "vendor": "Langfuse",
+      "meter": "traces + observations + scores",
+      "plans": [
+        { "id": "langfuse-hobby", "name": "Hobby", "monthlyUsd": 0, "included": { "units": 50000 }, "overage": null, "uncertainty": "No public overage rate" },
+        { "id": "langfuse-core", "name": "Core", "monthlyUsd": 29, "included": { "units": 100000 }, "overage": { "graduatedUsdPer100k": [8, 7, 6.5, 6] } },
+        { "id": "langfuse-pro", "name": "Pro", "monthlyUsd": 199, "included": { "units": 100000 }, "overage": { "graduatedUsdPer100k": [8, 7, 6.5, 6] } }
+      ]
+    },
+    {
+      "vendor": "Braintrust",
+      "meter": "scores + GB processed",
+      "plans": [
+        { "id": "braintrust-starter", "name": "Starter", "monthlyUsd": 0, "included": { "scores": 10000, "gb": 1, "retentionMonths": 1 }, "overage": { "usdPer1kScores": 2.5, "usdPerGb": 4 }, "retentionOverage": null, "uncertainty": "No public paid-retention conversion beyond 30 days" },
+        { "id": "braintrust-pro", "name": "Pro", "monthlyUsd": 249, "included": { "scores": 50000, "gb": 5, "retentionMonths": 1 }, "overage": { "usdPer1kScores": 1.5, "usdPerGb": 3 }, "retentionOverage": { "usdPerGbPerMonth": 0.5, "maximumTotalMonths": 6 }, "note": "Plan model credits are not subtracted from judge cost." }
+      ]
+    },
+    {
+      "vendor": "Arize AX",
+      "meter": "spans + GB",
+      "plans": [
+        { "id": "arize-free", "name": "Free", "monthlyUsd": 0, "included": { "spans": 25000, "gb": 1 }, "overage": null, "uncertainty": "No public overage conversion" },
+        { "id": "arize-pro", "name": "Pro", "monthlyUsd": 50, "included": { "spans": 50000, "gb": 10 }, "overage": null, "uncertainty": "No public overage conversion" }
+      ]
+    },
+    {
+      "vendor": "Confident AI",
+      "meter": "GB-month",
+      "plans": [
+        { "id": "confident-free", "name": "Free", "monthlyUsd": 0, "included": { "gbMonths": 1 }, "overage": null, "behavior": "Drops excess spans" },
+        { "id": "confident-starter", "name": "Starter", "monthlyUsd": 200, "included": { "gbMonths": 5 }, "overage": { "usdPerGbMonth": 1 } },
+        { "id": "confident-team", "name": "Team", "monthlyUsd": 2000, "included": { "gbMonths": 75 }, "overage": { "usdPerGbMonth": 1 } }
+      ],
+      "namedPreset": { "label": "Confident AI estimate", "bytesPerTrace": 10000, "note": "A selectable vendor estimate, not an invariant." }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "./pricing.schema.json",
+  "verifiedAt": "2026-08-13",
+  "currency": "USD",
+  "models": [
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "inputUsdPerMillionTokens": 2,
+      "outputUsdPerMillionTokens": 10,
+      "pricingMode": "standard",
+      "note": "No future price cliff is modeled."
+    }
+  ]
+}
