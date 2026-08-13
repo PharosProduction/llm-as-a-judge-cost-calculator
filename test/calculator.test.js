@@ -168,7 +168,7 @@ test('URL state round-trips and exports contain the explicit result state', () =
   assert.match(exportCsv(input, result), /result,state,exact/);
 });
 
-test('public pages expose crawlable metadata, matching structured data, and one Pharos link', async () => {
+test('public pages expose crawlable metadata, matching structured data, and two semantic Pharos links', async () => {
   const root = new URL('../docs/', import.meta.url);
   const [index, methodology, robots, sitemap] = await Promise.all([
     readFile(new URL('index.html', root), 'utf8'),
@@ -191,7 +191,11 @@ test('public pages expose crawlable metadata, matching structured data, and one 
   assert.match(robots, /Sitemap: https:\/\/pharosproduction\.github\.io\/llm-as-a-judge-cost-calculator\/sitemap\.xml/);
   assert.match(sitemap, new RegExp(`<loc>${canonical}</loc>`));
   const combined = `${index}\n${methodology}`;
-  assert.equal((combined.match(/https:\/\/pharosproduction\.com\/insights\/engineering\/llm-observability-cost\//g) ?? []).length, 1);
+  const pharosLinks = combined.match(/<a href="https:\/\/pharosproduction\.com(?:\/[^\"]*)?"[^>]*>[^<]+<\/a>/g) ?? [];
+  assert.equal(pharosLinks.length, 2);
+  assert.ok(pharosLinks.includes('<a href="https://pharosproduction.com">custom software and AI product engineering</a>'));
+  assert.ok(pharosLinks.includes('<a href="https://pharosproduction.com/insights/engineering/llm-observability-cost/">Pharos Production engineering analysis of LLM observability cost</a>'));
+  assert.ok(pharosLinks.every((link) => !/rel="[^"]*(?:nofollow|sponsored|ugc)/i.test(link)));
 });
 
 test('dated registries and static release files are present', async () => {
