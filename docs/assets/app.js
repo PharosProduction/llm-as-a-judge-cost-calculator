@@ -7,13 +7,15 @@ const status = document.querySelector('#action-status');
 const numericNames = [
   'appTraces', 'samplingPercent', 'evaluationPercent', 'observationsPerTrace',
   'scoresPerEvaluatedTrace', 'bytesPerIngestedTrace', 'retentionMonths',
-  'judgeInputTokens', 'judgeOutputTokens', 'modelInputPrice', 'modelOutputPrice', 'seats',
+  'judgeInputTokens', 'judgeOutputTokens', 'judgeCallsPerEvaluatedTrace',
+  'modelInputPrice', 'modelOutputPrice', 'seats',
 ];
 let current;
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
 const quantity = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+const numericData = (value, formatted = quantity.format(value)) => `<data value="${escape(value)}">${formatted}</data>`;
 
 function readInput() {
   const data = Object.fromEntries(new FormData(form));
@@ -32,22 +34,27 @@ function render() {
     const input = readInput();
     const result = calculate(input);
     current = { input, result };
-    badge.textContent = result.state.replace('_', ' ');
+    badge.textContent = result.state
+      .replaceAll('_', ' ')
+      .replace(/\b\w/g, (character) => character.toUpperCase());
     badge.className = `state-badge ${result.state}`;
-    const total = result.totalCost === null ? '<div class="total-value unknown">Not computable</div>' : `<div class="total-value">${usd.format(result.totalCost)}</div>`;
+    const total = result.totalCost === null
+      ? '<output id="estimated-total" class="total-value unknown">Not computable</output>'
+      : `<output id="estimated-total" class="total-value">${numericData(result.totalCost, usd.format(result.totalCost))}</output>`;
     const perThousand = result.costPerThousandAppTraces === null ? 'Withheld when total is unknown' : `${usd.format(result.costPerThousandAppTraces)} per 1K app traces`;
     const missing = result.missing ? `<p class="warning"><strong>${escape(result.missing.code)}</strong><br>${escape(result.missing.detail)}</p>` : '';
     results.innerHTML = `
       <span class="total-label">Estimated monthly total</span>${total}<p class="per-thousand">${perThousand}</p>
       <dl class="breakdown">
-        <div><dt>Ingested traces</dt><dd>${quantity.format(result.ingestedTraces)}</dd></div>
-        <div><dt>Evaluated traces</dt><dd>${quantity.format(result.evaluatedTraces)}</dd></div>
-        <div><dt>Judge model</dt><dd>${usd.format(result.judgeCost)}</dd></div>
-        <div><dt>Plan fee</dt><dd>${usd.format(result.platform.baseFee)}</dd></div>
-        <div><dt>Usage overage</dt><dd>${usd.format(result.platform.overage)}</dd></div>
-        <div><dt>Data overage</dt><dd>${usd.format(result.platform.storageOverage)}</dd></div>
-        <div><dt>Extended retention</dt><dd>${usd.format(result.platform.retentionCost)}</dd></div>
-        <div><dt>Platform subtotal</dt><dd>${usd.format(result.platformCost)}</dd></div>
+        <div><dt>Ingested traces</dt><dd>${numericData(result.ingestedTraces)}</dd></div>
+        <div><dt>Evaluated traces</dt><dd>${numericData(result.evaluatedTraces)}</dd></div>
+        <div><dt>Judge calls</dt><dd>${numericData(result.judgeCalls)}</dd></div>
+        <div><dt>Judge model</dt><dd>${numericData(result.judgeCost, usd.format(result.judgeCost))}</dd></div>
+        <div><dt>Plan fee</dt><dd>${numericData(result.platform.baseFee, usd.format(result.platform.baseFee))}</dd></div>
+        <div><dt>Usage overage</dt><dd>${numericData(result.platform.overage, usd.format(result.platform.overage))}</dd></div>
+        <div><dt>Data overage</dt><dd>${numericData(result.platform.storageOverage, usd.format(result.platform.storageOverage))}</dd></div>
+        <div><dt>Extended retention</dt><dd>${numericData(result.platform.retentionCost, usd.format(result.platform.retentionCost))}</dd></div>
+        <div><dt>Platform subtotal</dt><dd>${numericData(result.platformCost, usd.format(result.platformCost))}</dd></div>
       </dl>
       <div class="meter-note"><strong>${escape(result.platform.meterFamily)}</strong>${escape(result.platform.includedAllowance)} included<br>Metered: ${quantity.format(result.platform.meteredQuantity)}${result.platform.secondaryMeteredQuantity === undefined ? '' : ` · ${quantity.format(result.platform.secondaryMeteredQuantity)} GB`}</div>
       ${missing}<ul class="assumptions">${result.assumptions.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;

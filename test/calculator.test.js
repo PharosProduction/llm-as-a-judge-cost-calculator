@@ -20,6 +20,7 @@ const baseline = {
   retentionMonths: 1,
   judgeInputTokens: 1_500,
   judgeOutputTokens: 150,
+  judgeCallsPerEvaluatedTrace: 1,
   modelInputPrice: 2,
   modelOutputPrice: 10,
   vendorPlan: 'langsmith-dev',
@@ -41,10 +42,26 @@ test('sampling and evaluation produce separate ingested and evaluated counts', (
   assert.equal(result.judgeCost, 22.5);
 });
 
+test('judge calls per evaluated trace scale model cost and survive state exports', () => {
+  const doubled = run({ judgeCallsPerEvaluatedTrace: 2 });
+  assert.equal(doubled.judgeCalls, 20_000);
+  assert.equal(doubled.judgeCost, 90);
+
+  const input = { ...baseline, judgeCallsPerEvaluatedTrace: 3 };
+  assert.deepEqual(parseState(serializeState(input)), input);
+  assert.equal(JSON.parse(exportJson(input)).input.judgeCallsPerEvaluatedTrace, 3);
+  assert.match(exportCsv(input), /input,judgeCallsPerEvaluatedTrace,3/);
+
+  const legacyParams = new URLSearchParams(serializeState(baseline));
+  legacyParams.delete('judgeCallsPerEvaluatedTrace');
+  assert.equal(parseState(legacyParams.toString()).judgeCallsPerEvaluatedTrace, 1);
+});
+
 test('LangSmith uses base-trace allowances, per-trace overage, and Plus seats', () => {
   const dev = run({ appTraces: 10_000 });
   assert.equal(dev.platform.baseFee, 0);
   assert.equal(dev.platform.overage, 25);
+  assert.equal(dev.platform.retentionCost, 25);
   assert.equal(dev.state, 'exact');
 
   const plus = run({ appTraces: 20_000, vendorPlan: 'langsmith-plus', seats: 3 });
@@ -53,6 +70,33 @@ test('LangSmith uses base-trace allowances, per-trace overage, and Plus seats', 
   const devSeats = run({ vendorPlan: 'langsmith-dev', seats: 2 });
   assert.equal(devSeats.state, 'not_computable');
   assert.equal(devSeats.missing.code, 'PLAN_LIMIT_EXCEEDED');
+});
+
+test('retention is priced or constrained for every supported platform', () => {
+  const langsmithBase = run({ retentionMonths: 14 / 30 });
+  assert.equal(langsmithBase.platform.retentionCost, 0);
+  const langsmithTooLong = run({ retentionMonths: 401 / 30 });
+  assert.equal(langsmithTooLong.state, 'not_computable');
+  assert.equal(langsmithTooLong.missing.code, 'RETENTION_LIMIT_EXCEEDED');
+
+  assert.equal(run({ vendorPlan: 'langfuse-hobby', retentionMonths: 1.1 }).state, 'not_computable');
+  assert.equal(run({ vendorPlan: 'langfuse-core', retentionMonths: 3.1 }).state, 'not_computable');
+  assert.equal(run({ vendorPlan: 'langfuse-pro', retentionMonths: 36 }).state, 'exact');
+
+  assert.equal(run({ vendorPlan: 'braintrust-starter', retentionMonths: 14 / 30 }).state, 'exact');
+  assert.equal(run({ vendorPlan: 'braintrust-starter', retentionMonths: 1 }).state, 'not_computable');
+
+  assert.equal(run({ vendorPlan: 'arize-free', retentionMonths: 0.5 }).state, 'exact');
+  assert.equal(run({ vendorPlan: 'arize-free', retentionMonths: 0.6 }).state, 'not_computable');
+  assert.equal(run({ vendorPlan: 'arize-pro', retentionMonths: 1 }).state, 'exact');
+  assert.equal(run({ vendorPlan: 'arize-pro', retentionMonths: 1.1 }).state, 'not_computable');
+
+  const knownLangfuse = run({ vendorPlan: 'langfuse-core', appTraces: 1_000_000, evaluationPercent: 10, retentionMonths: 3.1 });
+  assert.equal(knownLangfuse.state, 'not_computable');
+  assert.equal(knownLangfuse.platform.overage, 219);
+  const knownArize = run({ vendorPlan: 'arize-pro', appTraces: 30_000, retentionMonths: 1.1 });
+  assert.equal(knownArize.state, 'not_computable');
+  assert.equal(knownArize.platform.overage, 8);
 });
 
 test('Langfuse meters traces + observations + scores and prorates graduated tiers', () => {
@@ -98,7 +142,7 @@ test('Braintrust prices score and GB overages without subtracting model credits'
   assert.equal(retained.platformCost, 325);
   const unsupported = run({ vendorPlan: 'braintrust-starter', retentionMonths: 2 });
   assert.equal(unsupported.state, 'not_computable');
-  assert.equal(unsupported.missing.code, 'UNPUBLISHED_RETENTION_RATE');
+  assert.equal(unsupported.missing.code, 'RETENTION_LIMIT_EXCEEDED');
   const tooLong = run({ vendorPlan: 'braintrust-pro', retentionMonths: 6.1 });
   assert.equal(tooLong.state, 'not_computable');
   assert.equal(tooLong.missing.code, 'RETENTION_LIMIT_EXCEEDED');
@@ -109,14 +153,17 @@ test('Braintrust prices score and GB overages without subtracting model credits'
   assert.equal(proData.platform.storageOverage, 15);
 });
 
-test('Arize becomes not computable when either published allowance is exceeded', () => {
-  assert.equal(run({ vendorPlan: 'arize-free', appTraces: 10_000 }).state, 'exact');
-  const spans = run({ vendorPlan: 'arize-free', appTraces: 20_000 });
+test('Arize Free withholds unknown overages while Pro prices published span and GB overages', () => {
+  assert.equal(run({ vendorPlan: 'arize-free', appTraces: 10_000, retentionMonths: 0.5 }).state, 'exact');
+  const spans = run({ vendorPlan: 'arize-free', appTraces: 20_000, retentionMonths: 0.5 });
   assert.equal(spans.state, 'not_computable');
   assert.equal(spans.missing.code, 'UNPUBLISHED_OVERAGE_RATE');
-  const data = run({ vendorPlan: 'arize-pro', appTraces: 10_000, bytesPerIngestedTrace: 2_000_000 });
-  assert.equal(data.state, 'not_computable');
-  assert.match(data.missing.detail, /GB/i);
+  const proSpans = run({ vendorPlan: 'arize-pro', appTraces: 30_000 });
+  assert.equal(proSpans.platform.overage, 8);
+  assert.equal(proSpans.state, 'exact');
+  const proData = run({ vendorPlan: 'arize-pro', evaluationPercent: 0, observationsPerTrace: 0, appTraces: 10_000, bytesPerIngestedTrace: 2_000_000 });
+  assert.equal(proData.platform.storageOverage, 30);
+  assert.equal(proData.state, 'exact');
 });
 
 test('Confident paid plans meter GB-month and Free is a lower bound when data is dropped', () => {
@@ -168,7 +215,7 @@ test('URL state round-trips and exports contain the explicit result state', () =
   assert.match(exportCsv(input, result), /result,state,exact/);
 });
 
-test('public pages expose crawlable metadata, matching structured data, and two semantic Pharos links', async () => {
+test('public pages expose citation-ready native semantics and two semantic Pharos links', async () => {
   const root = new URL('../docs/', import.meta.url);
   const [index, methodology, robots, sitemap] = await Promise.all([
     readFile(new URL('index.html', root), 'utf8'),
@@ -182,8 +229,24 @@ test('public pages expose crawlable metadata, matching structured data, and two 
   assert.match(index, /<meta property="og:image:width" content="1200">/);
   assert.match(index, /<meta property="og:image:height" content="630">/);
   assert.match(index, /<meta name="twitter:image" content="https:\/\/pharosproduction\.github\.io\/llm-as-a-judge-cost-calculator\/og-image\.png">/);
+  assert.match(index, /<link rel="icon" href="favicon\.svg" type="image\/svg\+xml">/);
   assert.match(index, /application\/ld\+json/);
   assert.match(index, /aria-live="polite"/);
+  assert.match(index, /<dfn>LLM-as-a-judge<\/dfn>/);
+  assert.match(index, /<nav[^>]+aria-label="On this page"/);
+  assert.match(index, /<dl[^>]+class="[^"]*fact-pack/);
+  assert.match(index, /<section[^>]+class="[^"]*result-panel/);
+  assert.match(index, /<output[^>]+id="estimated-total"/);
+  assert.match(index, /<section[^>]+id="cost-formula"/);
+  assert.match(index, /<section[^>]+id="vendor-meters"/);
+  assert.match(index, /<section[^>]+id="worked-scenarios"/);
+  assert.match(index, /<section[^>]+id="limitations"/);
+  assert.match(index, /<section[^>]+id="glossary"/);
+  assert.match(index, /<table[^>]+id="vendor-comparison"[\s\S]*?<caption>/);
+  assert.match(index, /<table[^>]+id="scenario-table"[\s\S]*?<caption>/);
+  assert.match(index, /<time datetime="2026-08-13">/);
+  assert.match(methodology, /<main[^>]*>[\s\S]*?<article/);
+  assert.match(methodology, /<table[^>]+id="claim-ledger"[\s\S]*?<caption>/);
   assert.match(index, /10K/);
   assert.match(index, /100K/);
   assert.match(index, /1M/);
@@ -198,18 +261,61 @@ test('public pages expose crawlable metadata, matching structured data, and two 
   assert.ok(pharosLinks.every((link) => !/rel="[^"]*(?:nofollow|sponsored|ugc)/i.test(link)));
 });
 
+test('structured data is a connected, honest entity graph', async () => {
+  const root = new URL('../docs/', import.meta.url);
+  const [index, methodology] = await Promise.all([
+    readFile(new URL('index.html', root), 'utf8'),
+    readFile(new URL('methodology.html', root), 'utf8'),
+  ]);
+  const documents = [...`${index}\n${methodology}`.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((match) => JSON.parse(match[1]));
+  const entities = documents.flatMap((document) => document['@graph'] ?? [document]);
+  const types = new Set(entities.flatMap((entity) => Array.isArray(entity['@type']) ? entity['@type'] : [entity['@type']]));
+  for (const type of ['Organization', 'WebPage', 'WebApplication', 'Dataset', 'SoftwareSourceCode', 'TechArticle']) {
+    assert.ok(types.has(type), `missing ${type} structured-data entity`);
+  }
+  assert.ok(entities.some((entity) => entity['@type'] === 'WebApplication' && entity.author && entity.publisher && entity.softwareVersion && entity.codeRepository));
+  assert.ok(entities.every((entity) => entity.reviewer === undefined), 'must not manufacture an independent reviewer');
+});
+
+test('visible trust notes disclose ownership, verification boundary, corrections, and AI assistance', async () => {
+  const combined = await Promise.all([
+    readFile(new URL('../docs/index.html', import.meta.url), 'utf8'),
+    readFile(new URL('../docs/methodology.html', import.meta.url), 'utf8'),
+  ]).then((pages) => pages.join('\n'));
+  assert.match(combined, /Maintained by Dmytro Nasyrov/i);
+  assert.match(combined, /AI-assisted/i);
+  assert.match(combined, /independent external review is not claimed/i);
+  assert.match(combined, /reachability[^.]*does not verify[^.]*pricing/i);
+  assert.match(combined, /correction and update policy/i);
+});
+
 test('dated registries and static release files are present', async () => {
   const repo = new URL('../', import.meta.url);
   const vendors = JSON.parse(await readFile(new URL('data/vendors.json', repo), 'utf8'));
   const models = JSON.parse(await readFile(new URL('data/models.json', repo), 'utf8'));
   const sources = JSON.parse(await readFile(new URL('data/sources.json', repo), 'utf8'));
+  const claims = JSON.parse(await readFile(new URL('data/claims.json', repo), 'utf8'));
   assert.equal(vendors.verifiedAt, '2026-08-13');
   assert.equal(models.models[0].inputUsdPerMillionTokens, 2);
   assert.equal(models.models[0].outputUsdPerMillionTokens, 10);
-  assert.ok(sources.sources.every((source) => source.retrievedAt && source.lastVerifiedAt));
+  assert.equal(vendors.vendors.find((vendor) => vendor.vendor === 'Braintrust').plans[0].included.retentionDays, 14);
+  assert.ok(models.models.every((model) => model.sourceIds?.length));
+  assert.ok(vendors.vendors.every((vendor) => vendor.sourceIds?.length));
+  assert.ok(sources.sources.every((source) => source.retrievedAt && source.semanticallyVerifiedAt));
+  const sourceIds = new Set(sources.sources.map((source) => source.id));
+  assert.ok(claims.claims.length >= 12);
+  assert.ok(claims.claims.every((claim) => claim.id && claim.statement && claim.sourceIds.every((id) => sourceIds.has(id))));
+  for (const name of ['models.json', 'vendors.json', 'sources.json', 'claims.json', 'pricing.schema.json']) {
+    const [rootCopy, docsCopy] = await Promise.all([
+      readFile(new URL(`data/${name}`, repo), 'utf8'),
+      readFile(new URL(`docs/data/${name}`, repo), 'utf8'),
+    ]);
+    assert.deepEqual(JSON.parse(docsCopy), JSON.parse(rootCopy), `${name} publishable mirror drifted`);
+  }
   for (const path of [
-    'docs/.nojekyll', 'docs/404.html', 'docs/og-image.svg', 'docs/og-image.png', 'docs/methodology.html',
-    'docs/robots.txt', 'docs/sitemap.xml', 'data/pricing.schema.json', 'README.md',
+    'docs/.nojekyll', 'docs/404.html', 'docs/favicon.svg', 'docs/og-image.svg', 'docs/og-image.png', 'docs/methodology.html',
+    'docs/robots.txt', 'docs/sitemap.xml', 'data/pricing.schema.json', 'data/claims.json', 'README.md',
     'LICENSE', 'DATA-LICENSE.md', 'CHANGELOG.md', 'package.json',
     '.github/workflows/test.yml',
   ]) {

@@ -1,14 +1,88 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/data/pricing.schema.json",
-  "title": "Dated pricing registry",
+  "title": "Dated pricing and claim registries",
   "type": "object",
-  "required": ["verifiedAt", "currency"],
+  "required": ["verifiedAt", "scope"],
   "properties": {
+    "$schema": { "type": "string" },
     "verifiedAt": { "type": "string", "format": "date" },
     "currency": { "const": "USD" },
-    "vendors": { "type": "array", "items": { "type": "object", "required": ["vendor", "meter", "plans"] } },
-    "models": { "type": "array", "items": { "type": "object", "required": ["id", "name", "inputUsdPerMillionTokens", "outputUsdPerMillionTokens"] } }
+    "scope": { "type": "string", "minLength": 1 },
+    "vendors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["vendor", "meter", "plans", "sourceIds", "effectiveScope"],
+        "properties": {
+          "vendor": { "type": "string" },
+          "meter": { "type": "string" },
+          "plans": { "type": "array", "minItems": 1 },
+          "sourceIds": { "$ref": "#/$defs/sourceIds" },
+          "effectiveScope": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "inputUsdPerMillionTokens", "outputUsdPerMillionTokens", "sourceIds", "effectiveScope"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "inputUsdPerMillionTokens": { "type": "number", "minimum": 0 },
+          "outputUsdPerMillionTokens": { "type": "number", "minimum": 0 },
+          "sourceIds": { "$ref": "#/$defs/sourceIds" },
+          "effectiveScope": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url", "retrievedAt", "semanticallyVerifiedAt", "effectiveScope", "fields"],
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "retrievedAt": { "type": "string", "format": "date" },
+          "semanticallyVerifiedAt": { "type": "string", "format": "date" },
+          "effectiveScope": { "type": "string", "minLength": 1 },
+          "fields": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "claimType", "status", "semanticallyVerifiedAt", "sourceIds", "modeledAs"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "claimType": { "enum": ["source_fact", "normalization_assumption"] },
+          "status": { "enum": ["verified", "declared_assumption"] },
+          "semanticallyVerifiedAt": { "type": "string", "format": "date" },
+          "sourceIds": { "$ref": "#/$defs/sourceIds" },
+          "modeledAs": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
   },
+  "$defs": {
+    "sourceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+  },
+  "anyOf": [
+    { "required": ["vendors", "currency"] },
+    { "required": ["models", "currency"] },
+    { "required": ["sources"] },
+    { "required": ["claims"] }
+  ],
   "additionalProperties": true
 }

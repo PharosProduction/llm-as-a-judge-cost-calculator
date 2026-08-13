@@ -10,6 +10,7 @@ const numericFields = [
   'retentionMonths',
   'judgeInputTokens',
   'judgeOutputTokens',
+  'judgeCallsPerEvaluatedTrace',
   'modelInputPrice',
   'modelOutputPrice',
   'seats',
@@ -70,6 +71,7 @@ function graduatedLangfuseOverage(units) {
 }
 
 function platformCost(input, ingestedTraces, evaluatedTraces) {
+  const retentionDays = input.retentionMonths * 30;
   const dataGb = (ingestedTraces * input.bytesPerIngestedTrace) / GB;
   const scoreCount = evaluatedTraces * input.scoresPerEvaluatedTrace;
   const langfuseUnits = ingestedTraces * (1 + input.observationsPerTrace) + scoreCount;
@@ -96,11 +98,19 @@ function platformCost(input, ingestedTraces, evaluatedTraces) {
     result.meteredQuantity = ingestedTraces;
     result.meterFamily = 'event count: ingested base traces';
     result.assumption = 'Application traces after sampling map one-to-one to LangSmith base traces.';
-    if (!plus && input.seats > 1) {
+    if (retentionDays > 400) {
+      result.missing = {
+        code: 'RETENTION_LIMIT_EXCEEDED',
+        detail: 'LangSmith supports trace retention for up to 400 days.',
+      };
+    } else if (!plus && input.seats > 1) {
       result.missing = {
         code: 'PLAN_LIMIT_EXCEEDED',
         detail: 'LangSmith Developer publishes a one-seat limit; select Plus to model additional seats.',
       };
+    }
+    if (retentionDays > 14 && retentionDays <= 400) {
+      result.retentionCost = money(ingestedTraces * 0.0025);
     }
     return result;
   }
@@ -114,13 +124,18 @@ function platformCost(input, ingestedTraces, evaluatedTraces) {
     result.assumption = hobby
       ? 'Each ingested trace, observation, and judge score is one billing unit.'
       : 'Published graduated unit tiers are prorated for partial 100,000-unit blocks.';
-    if (hobby && langfuseUnits > 50_000) {
+    if (!hobby) result.overage = graduatedLangfuseOverage(langfuseUnits);
+    const retentionLimit = hobby ? 30 : input.vendorPlan === 'langfuse-core' ? 90 : 1_095;
+    if (retentionDays > retentionLimit) {
+      result.missing = {
+        code: 'RETENTION_LIMIT_EXCEEDED',
+        detail: `Langfuse ${hobby ? 'Hobby' : input.vendorPlan === 'langfuse-core' ? 'Core' : 'Pro'} includes fixed access for up to ${retentionLimit} days.`,
+      };
+    } else if (hobby && langfuseUnits > 50_000) {
       result.missing = {
         code: 'UNPUBLISHED_OVERAGE_RATE',
         detail: 'Langfuse publishes no Hobby overage conversion above 50,000 units.',
       };
-    } else if (!hobby) {
-      result.overage = graduatedLangfuseOverage(langfuseUnits);
     }
     return result;
   }
@@ -137,15 +152,15 @@ function platformCost(input, ingestedTraces, evaluatedTraces) {
     result.secondaryMeteredQuantity = money(dataGb);
     result.meterFamily = 'event count + data volume: scores and GB processed';
     result.assumption = 'Plan model credits are context only and are not subtracted from the independent judge-token estimate. Retention is priced only where a public conversion exists.';
-    if (!pro && input.retentionMonths > 1) {
-      result.missing = {
-        code: 'UNPUBLISHED_RETENTION_RATE',
-        detail: 'Braintrust Starter has no published paid-retention conversion beyond the included 30 days.',
-      };
-    } else if (pro && input.retentionMonths > 6) {
+    if (!pro && retentionDays > 14) {
       result.missing = {
         code: 'RETENTION_LIMIT_EXCEEDED',
-        detail: 'Braintrust Pro publishes extended retention only up to 180 days (6 months).',
+        detail: 'Braintrust Starter includes fixed access for up to 14 days.',
+      };
+    } else if (pro && retentionDays > 180) {
+      result.missing = {
+        code: 'RETENTION_LIMIT_EXCEEDED',
+        detail: 'Braintrust Pro publishes extended retention only up to 180 days.',
       };
     } else if (pro) {
       result.retentionCost = money(dataGb * Math.max(0, input.retentionMonths - 1) * 0.5);
@@ -163,7 +178,17 @@ function platformCost(input, ingestedTraces, evaluatedTraces) {
     result.secondaryMeteredQuantity = money(dataGb);
     result.meterFamily = 'event count + data volume: spans and GB';
     result.assumption = 'Observations per ingested trace are treated as spans; bytes per trace are treated as ingested data.';
-    if (spans > includedSpans || dataGb > includedGb) {
+    if (pro) {
+      result.overage = money(Math.max(0, spans - includedSpans) * 0.0008);
+      result.storageOverage = money(Math.max(0, dataGb - includedGb) * 3);
+    }
+    const retentionLimit = pro ? 30 : 15;
+    if (retentionDays > retentionLimit) {
+      result.missing = {
+        code: 'RETENTION_LIMIT_EXCEEDED',
+        detail: `Arize ${pro ? 'Pro' : 'Free'} includes fixed access for up to ${retentionLimit} days.`,
+      };
+    } else if (!pro && (spans > includedSpans || dataGb > includedGb)) {
       const exceeded = [spans > includedSpans ? 'span' : '', dataGb > includedGb ? 'GB' : ''].filter(Boolean).join(' and ');
       result.missing = {
         code: 'UNPUBLISHED_OVERAGE_RATE',
@@ -190,7 +215,8 @@ export function calculate(input) {
   validate(input);
   const ingestedTraces = input.appTraces * (input.samplingPercent / 100);
   const evaluatedTraces = ingestedTraces * (input.evaluationPercent / 100);
-  const judgeCost = money(evaluatedTraces * (
+  const judgeCalls = evaluatedTraces * input.judgeCallsPerEvaluatedTrace;
+  const judgeCost = money(judgeCalls * (
     (input.judgeInputTokens * input.modelInputPrice) +
     (input.judgeOutputTokens * input.modelOutputPrice)
   ) / 1_000_000);
@@ -202,6 +228,7 @@ export function calculate(input) {
     state,
     ingestedTraces,
     evaluatedTraces,
+    judgeCalls,
     judgeCost,
     platformCost: platformCostTotal,
     totalCost,
@@ -230,7 +257,10 @@ export function serializeState(input) {
 export function parseState(value) {
   const params = new URLSearchParams(value.startsWith('?') ? value.slice(1) : value);
   const parsed = {};
-  for (const field of numericFields) parsed[field] = Number(params.get(field));
+  for (const field of numericFields) {
+    const raw = params.get(field);
+    parsed[field] = raw === null && field === 'judgeCallsPerEvaluatedTrace' ? 1 : Number(raw);
+  }
   parsed.vendorPlan = params.get('vendorPlan');
   validate(parsed);
   return parsed;
@@ -248,7 +278,7 @@ function csvCell(value) {
 export function exportCsv(input, result = calculate(input)) {
   const rows = [['section', 'key', 'value']];
   for (const [key, value] of Object.entries(input)) rows.push(['input', key, value]);
-  for (const key of ['state', 'ingestedTraces', 'evaluatedTraces', 'judgeCost', 'platformCost', 'totalCost', 'costPerThousandAppTraces']) {
+  for (const key of ['state', 'ingestedTraces', 'evaluatedTraces', 'judgeCalls', 'judgeCost', 'platformCost', 'totalCost', 'costPerThousandAppTraces']) {
     rows.push(['result', key, result[key]]);
   }
   return `${rows.map((row) => row.map(csvCell).join(',')).join('\n')}\n`;

@@ -3,107 +3,528 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LLM-as-a-Judge Cost Calculator</title>
-  <meta name="description" content="Estimate monthly judge-model and LLM observability platform costs for 10K, 100K, 1M, or custom trace workloads.">
+  <title>LLM Judge Cost Calculator: 12 Plans, 3 Meters | Pharos</title>
+  <meta name="description" content="Pricing verified Aug 13, 2026: calculate judge tokens, events, GB and retention across 12 LangSmith, Langfuse, Braintrust, Arize and Confident plans.">
   <link rel="canonical" href="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/">
+  <meta name="author" content="Dmytro Nasyrov, Pharos Production">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LLM-as-a-Judge Cost Calculator">
-  <meta property="og:description" content="A transparent, source-dated calculator for model tokens, platform meters, overages, and retention.">
+  <meta property="og:title" content="LLM Judge Cost Calculator: 12 Plans, 3 Meter Types">
+  <meta property="og:description" content="A source-dated calculator for LLM judge tokens, trace and score overages, data volume, retention, and fixed plan fees.">
   <meta property="og:url" content="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/">
   <meta property="og:image" content="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LLM-as-a-Judge Cost Calculator with $45, $450, and $4,500 reference cases">
+  <meta property="og:image:alt" content="LLM-as-a-Judge model-token reference costs: $45 at 10K, $450 at 100K, and $4,500 at 1M judge calls">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/og-image.png">
-  <meta name="twitter:image:alt" content="LLM-as-a-Judge Cost Calculator with $45, $450, and $4,500 reference cases">
+  <meta name="twitter:image:alt" content="LLM-as-a-Judge model-token reference costs: $45 at 10K, $450 at 100K, and $4,500 at 1M judge calls">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "LLM-as-a-Judge Cost Calculator",
-    "url": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any modern web browser",
-    "description": "Estimate judge-model, LLM observability platform, overage, and retention cost from dated public pricing.",
-    "dateModified": "2026-08-13",
-    "isAccessibleForFree": true
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pharosproduction.com/#organization",
+        "name": "Pharos Production",
+        "url": "https://pharosproduction.com",
+        "description": "A software and AI product engineering company.",
+        "sameAs": "https://github.com/PharosProduction"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dmytro-nasyrov",
+        "name": "Dmytro Nasyrov",
+        "jobTitle": "Founder and CTO",
+        "url": "https://pharosproduction.com/team/",
+        "sameAs": "https://pharosproduction.com/team/",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "PhD in Artificial Intelligence"
+        },
+        "knowsAbout": ["artificial intelligence", "software engineering", "LLM systems", "FinOps"],
+        "affiliation": { "@id": "https://pharosproduction.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#webpage",
+        "url": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/",
+        "name": "LLM-as-a-Judge Cost Calculator",
+        "description": "Calculate judge-model inference and AI observability platform costs from one normalized workload.",
+        "datePublished": "2026-08-13",
+        "dateModified": "2026-08-13",
+        "inLanguage": "en",
+        "mainEntity": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#application" },
+        "author": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dmytro-nasyrov" },
+        "publisher": { "@id": "https://pharosproduction.com/#organization" },
+        "breadcrumb": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#breadcrumb" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#application",
+        "name": "LLM-as-a-Judge Cost Calculator",
+        "url": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "FinOps and LLM evaluation calculator",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "JavaScript enabled for interactive recalculation; the default result is present in source HTML.",
+        "description": "Estimate model-token, trace, score, data-volume, retention, overage, and plan costs for LLM-as-a-judge workflows.",
+        "softwareVersion": "1.1.0",
+        "releaseNotes": "Adds judge-call multiplicity, retention coverage constraints, source provenance, and citation-ready methodology.",
+        "dateModified": "2026-08-13",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dmytro-nasyrov" },
+        "publisher": { "@id": "https://pharosproduction.com/#organization" },
+        "maintainer": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dmytro-nasyrov" },
+        "codeRepository": "https://github.com/PharosProduction/llm-as-a-judge-cost-calculator",
+        "license": "https://opensource.org/license/mit",
+        "featureList": [
+          "Judge input and output token cost",
+          "Trace sampling and evaluation coverage",
+          "Multiple judge calls per evaluated trace",
+          "Twelve public observability plans",
+          "Fixed and variable retention handling",
+          "Exact, lower-bound, and not-computable states",
+          "Shareable URL state, JSON export, and CSV export"
+        ],
+        "about": [
+          { "@type": "Thing", "name": "LLM-as-a-judge" },
+          { "@type": "Thing", "name": "LLM evaluation" },
+          { "@type": "Thing", "name": "AI observability" },
+          { "@type": "Thing", "name": "LLMOps" },
+          { "@type": "Thing", "name": "FinOps" }
+        ],
+        "citation": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://www.langchain.com/pricing",
+          "https://langfuse.com/pricing",
+          "https://langfuse.com/docs/administration/billable-units",
+          "https://www.braintrust.dev/pricing",
+          "https://arize.com/pricing/",
+          "https://www.confident-ai.com/pricing"
+        ],
+        "isBasedOn": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dataset" }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dataset",
+        "name": "Normalized LLM Evaluation and Observability Pricing Snapshot",
+        "description": "A dated normalization of public model and observability plan prices used by the calculator.",
+        "dateCreated": "2026-08-13",
+        "dateModified": "2026-08-13",
+        "version": "1.1.0",
+        "creator": { "@id": "https://pharosproduction.com/#organization" },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "measurementTechnique": "Manual semantic verification against first-party pricing pages plus deterministic calculation tests.",
+        "variableMeasured": ["input token price", "output token price", "plan fee", "billable event", "included allowance", "overage rate", "retention window"],
+        "distribution": [
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/data/models.json" },
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/data/vendors.json" },
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/data/claims.json" }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#source-code",
+        "name": "LLM-as-a-Judge Cost Calculator source code",
+        "codeRepository": "https://github.com/PharosProduction/llm-as-a-judge-cost-calculator",
+        "programmingLanguage": ["JavaScript", "HTML", "CSS"],
+        "runtimePlatform": "Web browser",
+        "version": "1.1.0",
+        "license": "https://opensource.org/license/mit",
+        "author": { "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#dmytro-nasyrov" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Calculator", "item": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/#faq-schema",
+        "mainEntity": [
+          { "@type": "Question", "name": "How much does one LLM-as-a-judge evaluation cost?", "acceptedAnswer": { "@type": "Answer", "text": "With the default 1,500 input tokens, 150 output tokens, and Claude Sonnet 5 rates of $2 and $10 per million tokens, one judge call costs $0.0045 before platform charges." } },
+          { "@type": "Question", "name": "Are trace sampling and evaluation rate the same?", "acceptedAnswer": { "@type": "Answer", "text": "No. Sampling controls which application traces are ingested. Evaluation rate is applied after sampling and controls which ingested traces receive judge calls." } },
+          { "@type": "Question", "name": "Why can a result be not computable?", "acceptedAnswer": { "@type": "Answer", "text": "The state appears when a required public conversion is absent or the requested retention exceeds a published fixed window. Known components remain visible, but the calculator does not invent the missing charge." } },
+          { "@type": "Question", "name": "Does the calculator include hosted evaluator token fees?", "acceptedAnswer": { "@type": "Answer", "text": "No. The judge-model estimate assumes direct provider billing. Platform-hosted evaluator charges, plan credits, caching, batch discounts, taxes, and negotiated discounts are excluded." } }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#calculator">Skip to calculator</a>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="LLM Judge Cost home"><span class="brand-mark">∑</span> Judge Cost</a>
-    <nav aria-label="Primary"><a aria-current="page" href="./">Calculator</a><a href="methodology.html">Methodology</a><a href="data/sources.json">Sources</a></nav>
+    <a class="brand" href="./" aria-label="LLM Judge Cost home"><span class="brand-mark" aria-hidden="true">∑</span> Judge Cost</a>
+    <nav aria-label="Primary"><a aria-current="page" href="./">Calculator</a><a href="methodology.html">Methodology</a><a href="data/claims.json">Evidence data</a></nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Open engineering utility · prices verified 2026-08-13</p>
-      <h1>LLM-as-a-Judge<br><span>Cost Calculator</span></h1>
-      <p class="lede">Vendor sticker prices are not comparable until sampling, evaluation, event shape, token volume, data size, and retention use the same workload constants. This calculator makes those constants explicit.</p>
-      <div class="hero-notes" aria-label="Calculator qualities"><span>Runs locally</span><span>No tracking</span><span>Source-dated</span></div>
-    </section>
+  <main id="content">
+    <article class="tool-page">
+      <header class="hero">
+        <p class="eyebrow">Open engineering utility · pricing snapshot <time datetime="2026-08-13">August 13, 2026</time></p>
+        <h1>LLM-as-a-Judge<br><span>Cost Calculator</span></h1>
+        <p class="lede"><dfn>LLM-as-a-judge</dfn> uses a language model to score an AI system's output against a rubric such as correctness, groundedness, relevance, safety, or task completion. This calculator estimates the judge-model inference bill and the separate observability-platform bill from one normalized monthly workload.</p>
+        <p class="direct-answer"><strong>Default answer:</strong> 10,000 application traces, 100% ingestion, 100% evaluation, one judge call, and one month of LangSmith Developer retention produce a <strong>$95.00 monthly estimate</strong>: $45.00 for Claude Sonnet 5 judge tokens, $25.00 for base-trace overage, and $25.00 to upgrade all traces beyond the 14-day base window.</p>
 
-    <section id="calculator" class="calculator-shell" aria-labelledby="calculator-title">
-      <div class="panel input-panel">
-        <div class="panel-heading"><div><p class="step">01 / Workload</p><h2 id="calculator-title">Define the workload</h2></div><div class="presets" aria-label="Trace presets"><button type="button" data-preset="10000">10K</button><button type="button" data-preset="100000">100K</button><button type="button" data-preset="1000000">1M</button></div></div>
-        <form id="cost-form">
-          <fieldset><legend>Traffic and evaluation</legend><div class="field-grid">
-            <label>Application traces / month<input name="appTraces" type="number" min="0" step="1" value="10000" required></label>
-            <label>Trace sampling (%)<input name="samplingPercent" type="number" min="0" max="100" step="0.1" value="100" required></label>
-            <label>Evaluated ingested traces (%)<input name="evaluationPercent" type="number" min="0" max="100" step="0.1" value="100" required></label>
-            <label>Observations / ingested trace<input name="observationsPerTrace" type="number" min="0" step="0.1" value="2" required></label>
-            <label>Scores / evaluated trace<input name="scoresPerEvaluatedTrace" type="number" min="0" step="0.1" value="1" required></label>
-          </div></fieldset>
-          <fieldset><legend>Data and retention</legend><div class="field-grid">
-            <label>Bytes / ingested trace<input name="bytesPerIngestedTrace" type="number" min="0" step="1" value="10000" required><small>10 KB is a user assumption.</small></label>
-            <label>Retention (months)<input name="retentionMonths" type="number" min="0.1" step="0.1" value="1" required></label>
-          </div><button type="button" class="text-button" id="confident-preset">Use named Confident AI 10 KB/trace estimate</button></fieldset>
-          <fieldset><legend>Judge model</legend><div class="field-grid">
-            <label>Input tokens / evaluation<input name="judgeInputTokens" type="number" min="0" step="1" value="1500" required></label>
-            <label>Output tokens / evaluation<input name="judgeOutputTokens" type="number" min="0" step="1" value="150" required></label>
-            <label>Input price ($ / MTok)<input name="modelInputPrice" type="number" min="0" step="0.01" value="2" required></label>
-            <label>Output price ($ / MTok)<input name="modelOutputPrice" type="number" min="0" step="0.01" value="10" required></label>
-          </div><p class="hint">Defaults: Claude Sonnet 5 standard pricing. No future price cliff is modeled.</p></fieldset>
-          <fieldset><legend>Platform plan</legend><div class="field-grid">
-            <label>Vendor and plan<select name="vendorPlan">
-              <optgroup label="LangSmith"><option value="langsmith-dev">Developer · $0</option><option value="langsmith-plus">Plus · $39/seat</option></optgroup>
-              <optgroup label="Langfuse"><option value="langfuse-hobby">Hobby · $0</option><option value="langfuse-core">Core · $29</option><option value="langfuse-pro">Pro · $199</option></optgroup>
-              <optgroup label="Braintrust"><option value="braintrust-starter">Starter · $0</option><option value="braintrust-pro">Pro · $249</option></optgroup>
-              <optgroup label="Arize AX"><option value="arize-free">Free · $0</option><option value="arize-pro">Pro · $50</option></optgroup>
-              <optgroup label="Confident AI"><option value="confident-free">Free · $0</option><option value="confident-starter">Starter · $200</option><option value="confident-team">Team · $2,000</option></optgroup>
-            </select></label>
-            <label>Seats<input name="seats" type="number" min="1" step="1" value="1" required><small>Developer supports one seat; Plus bills per seat.</small></label>
-          </div></fieldset>
-        </form>
-      </div>
+        <dl class="fact-pack" aria-label="Calculator quick facts">
+          <div><dt>Coverage</dt><dd>5 vendors · 12 public plans</dd></div>
+          <div><dt>Default judge</dt><dd>Claude Sonnet 5 · $2 input / $10 output per <abbr title="million tokens">MTok</abbr></dd></div>
+          <div><dt>Default workload</dt><dd>10K traces · 1,500 input + 150 output tokens</dd></div>
+          <div><dt>Billing dimensions</dt><dd>Events · data volume · retention time</dd></div>
+          <div><dt>Result states</dt><dd>Exact · lower bound · not computable</dd></div>
+          <div><dt>Data policy</dt><dd>USD list price before tax · source-dated · no tracking</dd></div>
+        </dl>
 
-      <aside class="panel result-panel" aria-labelledby="results-title">
-        <div class="panel-heading"><div><p class="step">02 / Estimate</p><h2 id="results-title">Monthly result</h2></div><span id="state-badge" class="state-badge">Exact</span></div>
-        <div id="results" aria-live="polite" aria-atomic="true"></div>
-        <div class="actions"><button type="button" id="copy-link">Copy share link</button><button type="button" id="export-json">JSON</button><button type="button" id="export-csv">CSV</button></div>
-        <p id="action-status" class="sr-only" aria-live="polite"></p>
-      </aside>
-    </section>
+        <p class="provenance-note">The normalization work belongs to <a href="https://pharosproduction.com">custom software and AI product engineering</a> because telemetry shape, evaluation coverage, retention, and model routing are architecture decisions before they are invoice lines.</p>
+        <ul class="hero-notes" aria-label="Calculator properties"><li>Runs in the browser</li><li>No workload data leaves the page</li><li>Shareable URL state</li><li>JSON and CSV export</li></ul>
+      </header>
 
-    <section class="explanation" aria-labelledby="meter-title">
-      <p class="eyebrow">Compare the meter, not the logo</p><h2 id="meter-title">Three billing families</h2>
-      <div class="meter-grid">
-        <article><span>01</span><h3>Event count</h3><p>LangSmith meters base traces. Langfuse meters traces, observations, and scores. A “trace” does not mean the same billable unit.</p></article>
-        <article><span>02</span><h3>Data volume</h3><p>Braintrust and Arize combine event counts with processed or ingested GB. Payload size can alter cost independently of trace count.</p></article>
-        <article><span>03</span><h3>Volume × time</h3><p>Confident AI meters GB-months. Braintrust Pro also publishes extended-retention pricing, so retention changes cost only on those supported paths.</p></article>
-      </div>
-    </section>
+      <nav class="page-nav" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#calculator">Calculate cost</a></li>
+          <li><a href="#cost-formula">Formula and sensitivity</a></li>
+          <li><a href="#vendor-meters">Vendor meter comparison</a></li>
+          <li><a href="#worked-scenarios">Worked scenarios</a></li>
+          <li><a href="#decision-rules">Decision rules</a></li>
+          <li><a href="#limitations">Limits and failure modes</a></li>
+          <li><a href="#glossary">Glossary</a></li>
+          <li><a href="#editorial-notes">Sources and editorial notes</a></li>
+        </ol>
+      </nav>
 
-    <section class="reference" aria-labelledby="reference-title"><div><p class="eyebrow">Default token workload</p><h2 id="reference-title">The model bill scales cleanly.<br>The platform bill may not.</h2></div><div class="reference-cases"><div><strong>$45</strong><span>10K evaluated traces</span></div><div><strong>$450</strong><span>100K evaluated traces</span></div><div><strong>$4,500</strong><span>1M evaluated traces</span></div></div><p>Each reference uses 1,500 input + 150 output tokens at $2/$10 per million. Platform meters are calculated separately. These unit economics sit inside the wider discipline of <a href="https://pharosproduction.com">custom software and AI product engineering</a>, where telemetry choices influence architecture, operating budgets, and release decisions.</p></section>
+      <section id="calculator" class="calculator-section" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive cost model</p>
+          <h2 id="calculator-title">Calculate monthly LLM evaluation cost</h2>
+          <p>Enter application traffic first, then separate telemetry ingestion from judge coverage. Observations and scores affect platform meters. Judge calls and tokens affect model inference.</p>
+        </div>
 
-    <section class="faq" aria-labelledby="faq-title"><p class="eyebrow">Definitions and limits</p><h2 id="faq-title">Questions this estimate answers</h2><details open><summary>What does “not computable” mean?</summary><p>A required public conversion is absent—for example, an Arize overage rate or Langfuse Hobby rate. The calculator shows the known components but does not invent a total.</p></details><details><summary>What does “lower bound” mean?</summary><p>The known cost is real, but it does not price full desired coverage. Confident AI Free drops usage beyond its included GB-month, so a zero platform fee is not equivalent to retaining all spans.</p></details><details><summary>Are credits deducted from judge cost?</summary><p>No. Braintrust model credits are plan context and are not subtracted from the independently calculated judge-token estimate.</p></details><a class="method-link" href="methodology.html">Read formulas, worked examples, and limitations <span>→</span></a></section>
+        <div class="calculator-shell">
+          <div class="panel input-panel">
+            <div class="panel-heading"><div><p class="step">01 / Workload</p><h3>Define the workload</h3></div><div class="presets" aria-label="Trace presets"><button type="button" data-preset="10000">10K</button><button type="button" data-preset="100000">100K</button><button type="button" data-preset="1000000">1M</button></div></div>
+            <form id="cost-form">
+              <fieldset>
+                <legend>Traffic and evaluation coverage</legend>
+                <p class="fieldset-note">Traffic flows in this order: application traces → sampled traces → evaluated traces → judge calls.</p>
+                <div class="field-grid">
+                  <label>Application traces / month<input name="appTraces" type="number" min="0" step="1" value="10000" required><small>All production or test operations before sampling. Affects both cost branches.</small></label>
+                  <label>Trace sampling (%)<input name="samplingPercent" type="number" min="0" max="100" step="0.1" value="100" required><small>The share ingested into the observability platform.</small></label>
+                  <label>Evaluation rate among sampled traces (%)<input name="evaluationPercent" type="number" min="0" max="100" step="0.1" value="100" required><small>Applied after sampling; controls judged traces.</small></label>
+                  <label>Observations / ingested trace<input name="observationsPerTrace" type="number" min="0" step="0.1" value="2" required><small>Spans, generations, retrievals, or tool calls stored below a trace.</small></label>
+                  <label>Scores / evaluated trace<input name="scoresPerEvaluatedTrace" type="number" min="0" step="0.1" value="1" required><small>Stored quality results; affects Langfuse and Braintrust meters.</small></label>
+                  <label>Judge calls / evaluated trace<input name="judgeCallsPerEvaluatedTrace" type="number" min="0" step="0.1" value="1" required><small>Use more than 1 for multiple rubrics, repeats, or judge ensembles.</small></label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Data volume and retention</legend>
+                <div class="field-grid">
+                  <label>Bytes / ingested trace<input name="bytesPerIngestedTrace" type="number" min="0" step="1" value="10000" required><small>10 KB is an editable assumption, not a universal trace size.</small></label>
+                  <label>Retention (30-day months)<input name="retentionMonths" type="number" min="0.1" step="0.1" value="1" required><small>Fixed vendor windows are converted to days; one modeling month is 30 days.</small></label>
+                </div>
+                <button type="button" class="text-button" id="confident-preset">Use Confident AI's named estimate: about 10 KB per trace</button>
+              </fieldset>
+
+              <fieldset>
+                <legend>Judge model and token shape</legend>
+                <div class="field-grid">
+                  <label>Input tokens / judge call<input name="judgeInputTokens" type="number" min="0" step="1" value="1500" required><small>Rubric, instructions, reference, candidate output, and context.</small></label>
+                  <label>Output tokens / judge call<input name="judgeOutputTokens" type="number" min="0" step="1" value="150" required><small>Score, label, rationale, or structured JSON response.</small></label>
+                  <label>Input price ($ / MTok)<input name="modelInputPrice" type="number" min="0" step="0.01" value="2" required><small>First-party Claude API standard input rate in the preset.</small></label>
+                  <label>Output price ($ / MTok)<input name="modelOutputPrice" type="number" min="0" step="0.01" value="10" required><small>First-party Claude API standard output rate in the preset.</small></label>
+                </div>
+                <p class="hint">Default: Claude Sonnet 5 standard synchronous, uncached, global pricing. The previously announced September 2026 increase was canceled. $2/$10 is now the standard rate. Batch, cache, regional, and tool fees are not applied automatically.</p>
+              </fieldset>
+
+              <fieldset>
+                <legend>Observability platform plan</legend>
+                <div class="field-grid">
+                  <label>Vendor and plan<select name="vendorPlan">
+                    <optgroup label="LangSmith"><option value="langsmith-dev">Developer · $0</option><option value="langsmith-plus">Plus · $39/seat</option></optgroup>
+                    <optgroup label="Langfuse"><option value="langfuse-hobby">Hobby · $0</option><option value="langfuse-core">Core · $29</option><option value="langfuse-pro">Pro · $199</option></optgroup>
+                    <optgroup label="Braintrust"><option value="braintrust-starter">Starter · $0</option><option value="braintrust-pro">Pro · $249</option></optgroup>
+                    <optgroup label="Arize AX"><option value="arize-free">Free · $0</option><option value="arize-pro">Pro · $50</option></optgroup>
+                    <optgroup label="Confident AI"><option value="confident-free">Free · $0</option><option value="confident-starter">Starter · $200</option><option value="confident-team">Team · $2,000</option></optgroup>
+                  </select><small>Public self-serve plans only; enterprise and self-hosted costs are excluded.</small></label>
+                  <label>Seats<input name="seats" type="number" min="1" step="1" value="1" required><small>LangSmith Developer supports one seat; Plus bills each seat.</small></label>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <section class="panel result-panel" aria-labelledby="results-title">
+            <div class="panel-heading"><div><p class="step">02 / Estimate</p><h3 id="results-title">Monthly result</h3></div><span id="state-badge" class="state-badge exact">Exact</span></div>
+            <div id="results" aria-live="polite" aria-atomic="true">
+              <span class="total-label">Estimated monthly total</span>
+              <output id="estimated-total" class="total-value" for="cost-form"><data value="95">$95.00</data></output>
+              <p class="per-thousand">$9.50 per 1K application traces</p>
+              <dl class="breakdown">
+                <div><dt>Ingested traces</dt><dd><data value="10000">10,000</data></dd></div>
+                <div><dt>Evaluated traces</dt><dd><data value="10000">10,000</data></dd></div>
+                <div><dt>Judge calls</dt><dd><data value="10000">10,000</data></dd></div>
+                <div><dt>Judge model</dt><dd><data value="45">$45.00</data></dd></div>
+                <div><dt>Plan fee</dt><dd><data value="0">$0.00</data></dd></div>
+                <div><dt>Usage overage</dt><dd><data value="25">$25.00</data></dd></div>
+                <div><dt>Data overage</dt><dd><data value="0">$0.00</data></dd></div>
+                <div><dt>Extended retention</dt><dd><data value="25">$25.00</data></dd></div>
+                <div><dt>Platform subtotal</dt><dd><data value="50">$50.00</data></dd></div>
+              </dl>
+              <div class="meter-note"><strong>Event count: ingested base traces</strong><br>5,000 base traces/month included. One month requests the 400-day extended tier because base retention is 14 days.</div>
+              <ul class="assumptions"><li>Monthly USD estimate before tax.</li><li>One decimal GB equals 1,000,000,000 bytes.</li><li>Evaluation rate applies after sampling.</li><li>One sampled application trace maps to one LangSmith base trace.</li></ul>
+            </div>
+            <div class="actions"><button type="button" id="copy-link">Copy share link</button><button type="button" id="export-json">JSON</button><button type="button" id="export-csv">CSV</button></div>
+            <p id="action-status" class="sr-only" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="cost-formula" class="content-section" aria-labelledby="formula-title">
+        <p class="eyebrow">Transparent calculation chain</p>
+        <h2 id="formula-title">LLM-as-a-judge cost formula</h2>
+        <p><strong>The model and platform branches must be calculated separately.</strong> A platform may bill every stored event while the judge runs on a sampled subset. Collapsing application traffic, telemetry, scores, and model calls into one trace count hides the main cost drivers.</p>
+
+        <figure class="formula-figure">
+          <ol class="formula-flow">
+            <li><code><var>ingested traces</var> = <var>application traces</var> × <var>sampling rate</var></code></li>
+            <li><code><var>evaluated traces</var> = <var>ingested traces</var> × <var>evaluation rate</var></code></li>
+            <li><code><var>judge calls</var> = <var>evaluated traces</var> × <var>judge calls per evaluated trace</var></code></li>
+            <li><code><var>model cost</var> = <var>judge calls</var> × ((<var>input tokens</var> × <var>input $/MTok</var>) + (<var>output tokens</var> × <var>output $/MTok</var>)) ÷ 1,000,000</code></li>
+            <li><code><var>processed GB</var> = <var>ingested traces</var> × <var>bytes per trace</var> ÷ 1,000,000,000</code></li>
+            <li><code><var>GB-months</var> = <var>processed GB</var> × <var>retention months</var></code></li>
+            <li><code><var>monthly total</var> = <var>model cost</var> + <var>plan fee</var> + <var>usage overage</var> + <var>data overage</var> + <var>retention cost</var></code></li>
+          </ol>
+          <figcaption>Evaluation applies after telemetry sampling. Platform-specific conversion starts only after the normalized workload quantities are known.</figcaption>
+        </figure>
+
+        <div class="two-column">
+          <div>
+            <h3>Default unit economics</h3>
+            <dl class="definitions compact">
+              <dt>Input cost per call</dt><dd>1,500 × $2 ÷ 1,000,000 = $0.0030</dd>
+              <dt>Output cost per call</dt><dd>150 × $10 ÷ 1,000,000 = $0.0015</dd>
+              <dt>Total judge cost per call</dt><dd>$0.0045</dd>
+              <dt>Judge cost per 1,000 calls</dt><dd>$4.50</dd>
+              <dt>Judge cost per 100,000 calls</dt><dd>$450.00</dd>
+              <dt>Judge cost per 1,000,000 calls</dt><dd>$4,500.00</dd>
+            </dl>
+          </div>
+          <aside class="callout">
+            <h3>Why output tokens matter more per token</h3>
+            <p>At $2 input and $10 output per MTok, one output token costs five times one input token. In the default 1,650-token judge call, 150 output tokens account for one-third of the $0.0045 call cost.</p>
+          </aside>
+        </div>
+
+        <div class="table-wrap">
+          <table id="sensitivity-table">
+            <caption>Marginal monthly cost changes at 100,000 evaluated traces</caption>
+            <thead><tr><th scope="col">Input change</th><th scope="col">Model-cost change</th><th scope="col">Platform effect</th><th scope="col">Interpretation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">+100 input tokens per judge call</th><td>+$20.00</td><td>None directly</td><td>Longer rubrics, references, or retrieved context scale input spend linearly.</td></tr>
+              <tr><th scope="row">+10 output tokens per judge call</th><td>+$10.00</td><td>None directly</td><td>Verbose rationales can outweigh their small token count because output is priced higher.</td></tr>
+              <tr><th scope="row">A second judge call per evaluated trace</th><td>+$450.00</td><td>May add another stored score</td><td>Multi-rubric and ensemble evaluation multiply model calls even when trace count is unchanged.</td></tr>
+              <tr><th scope="row">+1 observation per ingested trace</th><td>$0.00</td><td>+1 Langfuse unit and +1 Arize span per trace</td><td>Instrumentation depth can increase platform cost without changing judge inference.</td></tr>
+              <tr><th scope="row">+1 score per evaluated trace</th><td>$0.00 unless it needs another judge call</td><td>+1 Langfuse unit and +1 Braintrust score</td><td>A stored score and an LLM call are related but not identical billing events.</td></tr>
+              <tr><th scope="row">+1 month of retention</th><td>$0.00</td><td>Depends on fixed window or variable GB-month rate</td><td>Retention is always a coverage constraint, but only some vendors publish a variable charge.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="billing-families" class="content-section" aria-labelledby="families-title">
+        <p class="eyebrow">Compare the meter, not the logo</p>
+        <h2 id="families-title">Three observability billing families</h2>
+        <div class="meter-grid">
+          <article><span aria-hidden="true">01</span><h3>Event count</h3><p>LangSmith meters base traces. Langfuse counts traces, observations, and scores. Arize counts spans. Braintrust counts stored scores. Event shape changes the invoice even at the same application traffic.</p></article>
+          <article><span aria-hidden="true">02</span><h3>Data volume</h3><p>Braintrust bills processed GB and Arize AX Pro publishes additional-GB pricing. Bytes per trace depend on prompt length, response length, attributes, metadata, and the number of recorded steps.</p></article>
+          <article><span aria-hidden="true">03</span><h3>Volume × time</h3><p>Confident AI meters GB-months. Braintrust Pro prices data beyond 30 days. LangSmith uses base and extended trace tiers. Langfuse and Arize publish fixed access windows per plan.</p></article>
+        </div>
+      </section>
+
+      <section id="vendor-meters" class="content-section" aria-labelledby="vendors-title">
+        <p class="eyebrow">Normalized plan evidence</p>
+        <h2 id="vendors-title">LLM observability pricing comparison</h2>
+        <p>The table compares public list-price mechanics, not feature quality or vendor suitability. The modeled boundary states exactly when the calculator withholds a total instead of extrapolating an unpublished price.</p>
+        <div class="table-wrap wide">
+          <table id="vendor-comparison">
+            <caption>Public plan fees, meters, allowances, retention, and modeled overages verified August 13, 2026</caption>
+            <thead><tr><th scope="col">Vendor / plan</th><th scope="col">Base fee</th><th scope="col">Meter and included allowance</th><th scope="col">Retention</th><th scope="col">Published overage used</th><th scope="col">Modeled boundary</th><th scope="col">First-party source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LangSmith Developer</th><td>$0 · 1 seat</td><td>5K base traces/month</td><td>14-day base; 400-day extended</td><td>$0.005/additional base trace; $0.0025/extended upgrade</td><td>More than 1 seat or more than 400 days</td><td><a href="https://www.langchain.com/pricing">LangSmith pricing</a></td></tr>
+              <tr><th scope="row">LangSmith Plus</th><td>$39/seat/month</td><td>10K base traces/month</td><td>14-day base; 400-day extended</td><td>$0.005/additional base trace; $0.0025/extended upgrade</td><td>More than 400 days</td><td><a href="https://www.langchain.com/pricing">LangSmith pricing</a></td></tr>
+              <tr><th scope="row">Langfuse Hobby</th><td>$0</td><td>50K units/month; unit = trace + observation + score</td><td>30 days data access</td><td>No public Hobby overage</td><td>Units above 50K or retention above 30 days</td><td><a href="https://langfuse.com/pricing">Langfuse pricing</a>; <a href="https://langfuse.com/docs/administration/billable-units">unit definition</a></td></tr>
+              <tr><th scope="row">Langfuse Core</th><td>$29/month</td><td>100K units/month</td><td>90 days data access</td><td>$8, $7, $6.50, then $6 per 100K graduated bands</td><td>Retention above 90 days</td><td><a href="https://langfuse.com/pricing">Langfuse pricing</a></td></tr>
+              <tr><th scope="row">Langfuse Pro</th><td>$199/month</td><td>100K units/month</td><td>3 years data access</td><td>$8, $7, $6.50, then $6 per 100K graduated bands</td><td>Retention above 3 years</td><td><a href="https://langfuse.com/pricing">Langfuse pricing</a></td></tr>
+              <tr><th scope="row">Braintrust Starter</th><td>$0</td><td>10K scores + 1 GB processed/month</td><td>14 days</td><td>$2.50/1K scores; $4/GB</td><td>Retention above 14 days</td><td><a href="https://www.braintrust.dev/pricing">Braintrust pricing</a></td></tr>
+              <tr><th scope="row">Braintrust Pro</th><td>$249/month</td><td>50K scores + 5 GB processed/month</td><td>30 days included; up to 180 days</td><td>$1.50/1K scores; $3/GB; $0.50/GB/month after 30 days</td><td>Retention above 180 days</td><td><a href="https://www.braintrust.dev/pricing">Braintrust pricing</a></td></tr>
+              <tr><th scope="row">Arize AX Free</th><td>$0</td><td>25K spans + 1 GB/month</td><td>15 days</td><td>No public Free overage</td><td>Either allowance exceeded or retention above 15 days</td><td><a href="https://arize.com/pricing/">Arize pricing</a></td></tr>
+              <tr><th scope="row">Arize AX Pro</th><td>$50/month</td><td>50K spans + 10 GB/month</td><td>30 days</td><td>$0.0008/additional span; $3/additional GB</td><td>Retention above 30 days</td><td><a href="https://arize.com/pricing/">Arize pricing</a></td></tr>
+              <tr><th scope="row">Confident AI Free</th><td>$0</td><td>1 GB-month</td><td>Variable within GB-month allowance</td><td>Excess trace spans are dropped</td><td>Returns a lower bound above 1 GB-month</td><td><a href="https://www.confident-ai.com/pricing">Confident AI pricing</a></td></tr>
+              <tr><th scope="row">Confident AI Starter</th><td>$200/month</td><td>5 GB-months</td><td>Variable</td><td>$1/additional GB-month</td><td>Numeric list-price path remains computable</td><td><a href="https://www.confident-ai.com/pricing">Confident AI pricing</a></td></tr>
+              <tr><th scope="row">Confident AI Team</th><td>$2,000/month</td><td>75 GB-months</td><td>Variable</td><td>$1/additional GB-month</td><td>Numeric list-price path remains computable</td><td><a href="https://www.confident-ai.com/pricing">Confident AI pricing</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note"><strong>Normalization assumptions:</strong> one sampled application trace maps to one LangSmith base trace. One observation maps to one Arize span. Langfuse partial 100K bands are prorated. These are calculator conversions, not vendor-authored workload guarantees.</p>
+      </section>
+
+      <section id="worked-scenarios" class="content-section" aria-labelledby="scenarios-title">
+        <p class="eyebrow">Reproducible examples</p>
+        <h2 id="scenarios-title">Worked LLM evaluation cost scenarios</h2>
+        <p>Each row names the workload details that change the answer. Totals use the same deterministic functions as the interactive calculator and exclude tax, discounts, and hosted evaluator token fees.</p>
+        <div class="table-wrap wide">
+          <table id="scenario-table">
+            <caption>Six reference workloads showing model cost, platform cost, retention behavior, and result state</caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Normalized workload</th><th scope="col">Judge model</th><th scope="col">Platform</th><th scope="col">Total</th><th scope="col">State and decision meaning</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Default LangSmith Developer</th><td>10K app / 10K ingested / 10K evaluated / 1 month</td><td>$45.00</td><td>$50.00: $25 base overage + $25 extended upgrade</td><td><data value="95">$95.00</data></td><td><strong>Exact.</strong> All selected conversions are public.</td></tr>
+              <tr><th scope="row">Production sampling</th><td>100K app × 25% sampled × 20% evaluated = 5K judge calls; 14-day retention</td><td>$22.50</td><td>LangSmith Developer $100.00 base overage</td><td><data value="122.5">$122.50</data></td><td><strong>Exact.</strong> Sampling reduces both telemetry and downstream judge calls.</td></tr>
+              <tr><th scope="row">Langfuse unit expansion</th><td>1M ingested; 100K evaluated; 2 observations; 1 score = 3.1M units; 90 days</td><td>$450.00</td><td>Core $29 + $219 graduated usage = $248.00</td><td><data value="698">$698.00</data></td><td><strong>Exact under proration assumption.</strong> Observations dominate unit count.</td></tr>
+              <tr><th scope="row">Braintrust score overage</th><td>100K ingested and evaluated; 100K scores; 1 GB; 30 days</td><td>$450.00</td><td>Pro $249 + $75 score overage = $324.00</td><td><data value="774">$774.00</data></td><td><strong>Exact.</strong> Included model credits are not deducted.</td></tr>
+              <tr><th scope="row">Arize AX Pro span overage</th><td>30K ingested × 2 observations = 60K spans; 0.3 GB; 30 days</td><td>$135.00</td><td>Pro $50 + $8 span overage = $58.00</td><td><data value="193">$193.00</data></td><td><strong>Exact.</strong> The public additional-span conversion is applied.</td></tr>
+              <tr><th scope="row">Confident AI Free coverage gap</th><td>200K traces × 10 KB × 1 month = 2 GB-months</td><td>$900.00</td><td>$0.00; only 1 GB-month retained</td><td><data value="900">$900.00 lower bound</data></td><td><strong>Lower bound.</strong> Zero fee does not mean full telemetry coverage.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="decision-rules" class="content-section" aria-labelledby="decision-title">
+        <p class="eyebrow">Operational use</p>
+        <h2 id="decision-title">How to use the estimate in an evaluation budget</h2>
+        <div class="decision-grid">
+          <article><h3>Measure a real trace sample</h3><p>Export a bounded sample from production or staging. Count application traces, observations, stored scores, prompt tokens, completion tokens, and serialized bytes. A measured median plus a high-percentile scenario is more useful than a generic average trace.</p></article>
+          <article><h3>Separate ingestion from evaluation</h3><p>Set sampling to the telemetry coverage you intend to retain. Set evaluation rate to the subset that receives an LLM judge. A team can ingest 100% for debugging and judge 5% for quality monitoring.</p></article>
+          <article><h3>Represent every rubric call</h3><p>If correctness, groundedness, and safety use separate prompts, enter three judge calls. If they produce three stored scores from one combined call, enter one judge call and three scores. This distinction changes model and platform cost differently.</p></article>
+          <article><h3>Stress the retention boundary</h3><p>Run the intended compliance or debugging window, not the vendor default. A plan may be inexpensive at 14 days and unusable at 90 days even when monthly event volume is unchanged.</p></article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Decision rules for common LLM evaluation architectures</caption>
+            <thead><tr><th scope="col">Architecture choice</th><th scope="col">Input to change</th><th scope="col">Expected cost effect</th><th scope="col">Check before accepting</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Online judge on a production sample</th><td>Evaluation rate</td><td>Judge tokens and stored scores fall; ingested telemetry may not</td><td>Confirm the sampled set still covers rare failures and high-risk segments.</td></tr>
+              <tr><th scope="row">Multiple rubric prompts</th><td>Judge calls per evaluated trace</td><td>Token cost scales with call count</td><td>Check whether a combined rubric preserves calibration and diagnostic value.</td></tr>
+              <tr><th scope="row">Verbose chain-of-thought-like rationale</th><td>Output tokens</td><td>High sensitivity at output-token rate</td><td>Request only the explanation needed for audit or debugging.</td></tr>
+              <tr><th scope="row">Deep agent tracing</th><td>Observations and bytes per trace</td><td>More Langfuse units, Arize spans, and data volume</td><td>Do not record redundant payloads or secrets solely for observability.</td></tr>
+              <tr><th scope="row">Long incident or compliance retention</th><td>Retention months</td><td>Upgrade, variable storage, plan change, or not-computable state</td><td>Validate legal retention and deletion requirements outside this cost tool.</td></tr>
+              <tr><th scope="row">Self-hosted observability</th><td>Not represented</td><td>Cloud plan fee may disappear; infrastructure and operations appear</td><td>Build a separate TCO model for compute, storage, backups, upgrades, and on-call work.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="limitations" class="content-section" aria-labelledby="limitations-title">
+        <p class="eyebrow">Scope control</p>
+        <h2 id="limitations-title">What the calculator includes, excludes, and refuses to guess</h2>
+        <div class="scope-grid">
+          <div><h3>Included</h3><ul><li>Direct judge-model input and output tokens</li><li>Judge-call multiplicity</li><li>Trace sampling and post-sampling evaluation rate</li><li>Plan and seat fees for listed self-serve tiers</li><li>Published event, score, span, GB, and GB-month overages</li><li>Published fixed retention windows and variable retention charges</li><li>Known lower-bound and not-computable states</li></ul></div>
+          <div><h3>Excluded</h3><ul><li>Taxes, currency conversion, discounts, startup credits, and negotiated contracts</li><li>Prompt caching, batch API discounts, data residency multipliers, and tool-specific model fees</li><li>Platform-hosted online-evaluator token charges</li><li>Human annotation, rubric design, calibration, and adjudication labor</li><li>Application inference outside the judge calls</li><li>Self-hosted compute, storage, networking, backups, security, and maintenance</li><li>Business value, model quality, latency, reliability, and vendor feature fit</li></ul></div>
+        </div>
+
+        <h3>Failure modes that can invalidate a cost estimate</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>Common modeling errors, their direction of bias, and the corrective check</caption>
+            <thead><tr><th scope="col">Failure mode</th><th scope="col">Likely bias</th><th scope="col">Why it happens</th><th scope="col">Corrective check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Treating one trace as one billable unit everywhere</th><td>Understates platform cost</td><td>A trace can contain many observations, spans, and scores.</td><td>Inspect each vendor's meter and count the matching stored objects.</td></tr>
+              <tr><th scope="row">Applying evaluation rate before telemetry sampling</th><td>Misstates both branches</td><td>The two percentages describe different gates.</td><td>Calculate ingested traces first, then evaluated traces.</td></tr>
+              <tr><th scope="row">Equating a stored score with a judge call</th><td>Can overstate or understate model cost</td><td>One call can emit several scores; repeated calls can emit one final score.</td><td>Count actual model invocations and stored score objects separately.</td></tr>
+              <tr><th scope="row">Using 10 KB as an invariant</th><td>Either direction</td><td>Trace payload varies with prompts, outputs, metadata, and instrumentation depth.</td><td>Measure serialized bytes from a representative workload sample.</td></tr>
+              <tr><th scope="row">Ignoring retention</th><td>Understates charge or overstates coverage</td><td>Some plans have short fixed windows or paid extended storage.</td><td>Run the required retention window and inspect the result state.</td></tr>
+              <tr><th scope="row">Subtracting platform credits from direct model cost</th><td>Understates model spend</td><td>Credits may cover only vendor-hosted features or built-in models.</td><td>Keep provider-billed tokens separate unless a contract proves the offset.</td></tr>
+              <tr><th scope="row">Reading free as unlimited</th><td>Overstates coverage</td><td>Free tiers can stop ingestion, drop excess spans, or omit overage prices.</td><td>Check both allowance and behavior after the allowance.</td></tr>
+              <tr><th scope="row">Treating a dated snapshot as a quote</th><td>Unknown</td><td>Vendors can change prices and plan terms after verification.</td><td>Reopen the linked first-party page before a purchase or renewal.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="risk-note"><strong>Purchasing boundary:</strong> this calculator is an engineering estimate, not a vendor quote, procurement recommendation, legal retention assessment, or guarantee that a listed plan supports the required workload.</aside>
+      </section>
+
+      <section id="glossary" class="content-section" aria-labelledby="glossary-title">
+        <p class="eyebrow">Entity definitions</p>
+        <h2 id="glossary-title">LLM evaluation and observability glossary</h2>
+        <dl class="glossary">
+          <div><dt><dfn>Application trace</dfn></dt><dd>One end-to-end application operation before the calculator applies telemetry sampling. Depending on the system, it may represent a chat turn, agent run, retrieval request, or workflow execution.</dd></div>
+          <div><dt><dfn>Ingested trace</dfn></dt><dd>An application trace sent to the observability platform after sampling. This calculator assumes one sampled application trace becomes one vendor trace where a trace-based meter is used.</dd></div>
+          <div><dt><dfn>Evaluated trace</dfn></dt><dd>An ingested trace selected for scoring after the evaluation rate is applied. It may receive zero, one, or several judge calls and stored scores.</dd></div>
+          <div><dt><dfn>Observation</dfn></dt><dd>A recorded step inside a trace, such as an LLM generation, tool call, retrieval, event, or span. Langfuse counts observations as units; the Arize conversion treats observations as spans.</dd></div>
+          <div><dt><dfn>Score</dfn></dt><dd>A stored quality result such as correctness, relevance, groundedness, safety, or task completion. A score may come from an LLM judge, code evaluator, human annotator, or user feedback.</dd></div>
+          <div><dt><dfn>Judge call</dfn></dt><dd>One invocation of the judge model. Multiple rubric prompts, retries, debate, or ensemble voting can create multiple calls for one evaluated trace.</dd></div>
+          <div><dt><dfn>LLM-as-a-judge</dfn></dt><dd>An evaluation method in which a language model applies explicit criteria to another model's output and returns a label, score, comparison, rationale, or structured verdict.</dd></div>
+          <div><dt><dfn>MTok</dfn></dt><dd>One million tokens, the unit used for model input and output pricing. Provider tokenizers can produce different counts for the same text.</dd></div>
+          <div><dt><dfn>Processed GB</dfn></dt><dd>Decimal gigabytes derived here from ingested traces multiplied by bytes per trace, divided by one billion. Vendor definitions can include or exclude different payload components.</dd></div>
+          <div><dt><dfn>GB-month</dfn></dt><dd>One gigabyte retained for one month. It combines data volume and time, so either larger traces or longer retention raises the measured quantity.</dd></div>
+          <div><dt><dfn>Exact result</dfn></dt><dd>Every selected component has a public numeric conversion, the workload stays within supported windows, and calculator assumptions are stated.</dd></div>
+          <div><dt><dfn>Lower-bound result</dfn></dt><dd>The known cost is calculable but full requested coverage is not delivered. The displayed amount is a floor, not a complete equivalent service.</dd></div>
+          <div><dt><dfn>Not-computable result</dfn></dt><dd>A necessary price is unpublished or a fixed retention boundary is exceeded. Known subtotals remain visible, while total and cost per 1,000 traces are withheld.</dd></div>
+        </dl>
+      </section>
+
+      <section id="faq" class="content-section faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Focused answers</p>
+        <h2 id="faq-title">LLM-as-a-judge cost FAQ</h2>
+        <details open><summary>How much does one LLM-as-a-judge evaluation cost?</summary><p>With the default 1,500 input tokens, 150 output tokens, and Claude Sonnet 5 rates of $2 and $10 per million tokens, one judge call costs $0.0045 before platform charges. Change model rates and token shape for another model or rubric.</p></details>
+        <details><summary>Are trace sampling and evaluation rate the same?</summary><p>No. Sampling controls which application traces are ingested. Evaluation rate is applied after sampling and controls which ingested traces receive judge calls. Ingesting 100% and evaluating 5% preserves broad debugging coverage while limiting judge inference.</p></details>
+        <details><summary>How should multiple judges or rubric dimensions be entered?</summary><p>Count model invocations in the <code>judge calls per evaluated trace</code> field and persisted outputs in <code>scores per evaluated trace</code>. Three separate rubric prompts usually mean three calls and three scores. One combined prompt returning three dimensions means one call and three scores.</p></details>
+        <details><summary>Why can a result be not computable?</summary><p>The state appears when a required public conversion is absent or the requested retention exceeds a published fixed window. Known components remain visible, but the calculator does not invent the missing charge.</p></details>
+        <details><summary>Does the calculator include hosted evaluator token fees?</summary><p>No. The judge-model estimate assumes direct provider billing. Platform-hosted evaluator charges, plan credits, caching, batch discounts, taxes, and negotiated discounts are excluded. Enter a custom effective token rate only when the billing contract supports it.</p></details>
+        <details><summary>Can this compare a self-hosted observability stack?</summary><p>Not directly. Self-hosting replaces some SaaS fees with compute, object storage, databases, backups, upgrades, security controls, and engineering operations. Those costs require a separate total-cost-of-ownership model.</p></details>
+      </section>
+
+      <section id="editorial-notes" class="content-section" aria-labelledby="editorial-title">
+        <p class="eyebrow">Ownership and evidence</p>
+        <h2 id="editorial-title">Sources, authorship, and correction policy</h2>
+        <div class="trust-grid">
+          <article id="dmytro-nasyrov" class="trust-card">
+            <h3>Maintainer and publisher</h3>
+            <p><strong>Maintained by Dmytro Nasyrov</strong>, Founder &amp; CTO of Pharos Production. Published by Pharos Production as an open engineering utility.</p>
+            <dl class="definitions compact"><dt>Relevant credential</dt><dd>PhD in Artificial Intelligence</dd><dt>Version</dt><dd><data value="1.1.0">1.1.0</data></dd><dt>Published</dt><dd><time datetime="2026-08-13">August 13, 2026</time></dd><dt>Pricing semantically verified</dt><dd><time datetime="2026-08-13">August 13, 2026</time></dd><dt>Independent review</dt><dd>Independent external review is not claimed.</dd></dl>
+          </article>
+          <article class="trust-card">
+            <h3>AI-assisted disclosure</h3>
+            <p>This page and its implementation were AI-assisted. Numeric pricing fields were checked against linked first-party pages, normalized into a public dataset, and exercised by deterministic tests. AI assistance is not a substitute for vendor confirmation or independent review.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Verification boundary</h3>
+            <p>Source-level semantic verification and URL monitoring are different controls. The scheduled reachability check detects unreachable source URLs but does not verify pricing semantics. A person must review plan meaning before changing the registry date or numeric fields.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Correction and update policy</h3>
+            <p>Report a price, formula, source, or accessibility defect through <a href="https://github.com/PharosProduction/llm-as-a-judge-cost-calculator/issues">GitHub Issues</a>. A correction must identify the affected claim, first-party source, effective date when known, code path, test impact, and changelog entry. Historical releases remain in Git.</p>
+          </article>
+        </div>
+
+        <div class="resource-list">
+          <h3>Audit the evidence yourself</h3>
+          <ul>
+            <li><a href="methodology.html">Methodology, formulas, assumptions, and claim-to-source ledger</a></li>
+            <li><a href="data/claims.json">Atomic claim registry</a></li>
+            <li><a href="data/sources.json">First-party source registry</a></li>
+            <li><a href="data/vendors.json">Normalized vendor pricing data</a></li>
+            <li><a href="data/models.json">Normalized model pricing data</a></li>
+            <li><a href="https://github.com/PharosProduction/llm-as-a-judge-cost-calculator">Source code, tests, releases, and change history</a></li>
+          </ul>
+        </div>
+      </section>
+    </article>
   </main>
-  <footer><p>Pricing verified 2026-08-13 · USD before tax · <a href="data/sources.json">Primary-source registry</a></p><p>Open source under MIT · Data under CC BY 4.0</p></footer>
+
+  <footer class="site-footer">
+    <p>Pricing snapshot <time datetime="2026-08-13">August 13, 2026</time> · USD before tax · no vendor endorsement</p>
+    <p>Code: MIT · normalized pricing data: CC BY 4.0 · <a href="methodology.html">Methodology</a></p>
+  </footer>
   <script type="module" src="assets/app.js"></script>
 </body>
 </html>
