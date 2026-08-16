@@ -1,0 +1,36 @@
+{
+  "creators": [
+    {
+      "name": "Nasyrov, Dmytro",
+      "orcid": "0009-0004-0535-1093",
+      "affiliation": "Pharos Production"
+    }
+  ],
+  "title": "LLM-as-a-Judge Cost Calculator: Five-Platform Cost Model",
+  "description": "A dependency-free browser calculator that estimates monthly judge-model inference and observability-platform costs from explicit workload inputs. Version 1.1.0 covers five observability platforms and twelve public plans, with source-linked pricing registries verified on 2026-08-13. It keeps application traces, sampled telemetry, evaluated traces, judge calls, stored scores, observations, bytes, and retention separate. Unsupported overages return not_computable or a lower bound instead of an invented estimate. The release includes calculation tests, methodology, and a static GitHub Pages application. Results are planning estimates, not vendor quotes.",
+  "version": "1.1.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "other-open",
+  "language": "eng",
+  "keywords": [
+    "LLM-as-a-judge",
+    "LLM evaluation",
+    "LLM observability",
+    "cost modeling",
+    "pricing data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://pharosproduction.com/insights/engineering/llm-observability-cost/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Mixed-license release: source code and the static application are licensed under MIT as specified in LICENSE. Normalized pricing registry files under data/ and mirrored docs/data/ are licensed under CC BY 4.0 as specified in DATA-LICENSE.md. Vendor names and marks belong to their respective owners; no endorsement is implied."
+}

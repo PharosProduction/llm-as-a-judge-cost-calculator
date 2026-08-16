@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the versioned Zenodo release."
+title: "LLM-as-a-Judge Cost Calculator: Five-Platform Cost Model"
+abstract: >-
+  A dependency-free browser calculator that estimates judge-model inference
+  and observability-platform costs from explicit workload inputs. Version
+  1.1.0 covers five observability platforms and twelve public plans using
+  source-linked pricing registries verified on 2026-08-13. The archive contains
+  MIT-licensed source code and CC BY 4.0 pricing registries; LICENSE and
+  DATA-LICENSE.md define the file-level terms.
+authors:
+  - given-names: Dmytro
+    family-names: Nasyrov
+    affiliation: Pharos Production
+    orcid: "https://orcid.org/0009-0004-0535-1093"
+version: "1.1.0"
+type: software
+repository-code: "https://github.com/PharosProduction/llm-as-a-judge-cost-calculator"
+url: "https://pharosproduction.github.io/llm-as-a-judge-cost-calculator/"
+keywords:
+  - LLM-as-a-judge
+  - LLM evaluation
+  - LLM observability
+  - cost modeling
+  - pricing data
